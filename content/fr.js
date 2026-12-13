@@ -107,7 +107,7 @@ window.PORTFOLIO_I18N.fr = {
     studies: { title: "Études", note: "L'INSAT et avant", tags: ["Ingénieur", "Baccalauréat", "Formations"] },
     design: { title: "Design et visuels", note: "Identité, UI, vidéo", tags: ["Identité", "UI/UX", "Motion", "Photo"] },
     awards: { title: "Prix et attestations", note: "Compétitions et justificatifs", tags: ["Compétitions", "Attestations", "TV"] },
-    sports: { title: "Sport", note: "Karaté", tags: ["Karaté", "Ceintures", "Événements"] }
+    sports: { title: "Sport", note: "Kickboxing, karaté", tags: ["Kickboxing", "Karaté", "Ceintures"] }
   },
 
   items: {
@@ -379,9 +379,11 @@ window.PORTFOLIO_I18N.fr = {
       links: ["Voir Haniny"]
     },
     impress: {
-      kind: "Hackathon de 24 heures, INSAT Press Club",
+      title: "Hackathon IMPRESS, 2e prix",
+      kind: "Hackathon de cinéma de 24 heures, INSAT Press Club",
       context: "Équipe de 4",
-      summary: "Participation à un hackathon de 24 heures organisé par l'INSAT Press Club."
+      badge: "2e prix sur 40+ équipes",
+      summary: "Un hackathon de cinéma de 24 heures organisé par l'INSAT Press Club. Notre équipe a réalisé un court métrage et a remporté le deuxième prix sur plus de 40 équipes."
     },
     tunirobots: {
       kind: "9e Journée Nationale Tunisienne de la Robotique",
@@ -408,6 +410,20 @@ window.PORTFOLIO_I18N.fr = {
       kind: "Formations électronique et Robot ARM",
       summary: "Journées scientifiques (2015), Initiation à l'Électronique (2016) et Robot ARM (2018).",
       proofs: ["Trois attestations"]
+    },
+    kickboxing: {
+      title: "Kickboxing",
+      summary: "Kickboxing au Kram Team Fight Club, de la ceinture jaune en 2015 à la ceinture bleue fédérale en 2019. Les diplômes sont délivrés sous l'égide de la Fédération Tunisienne de Kick & Thaï Boxing, Savate et Disciplines Associées.",
+      facts: [
+        ["Nov. 2015", "Ceinture jaune"],
+        ["Mars 2016", "Ceinture orange"],
+        ["Mars 2016", "Attestation K-1, World Martial Kombat Federation (WMKF Italia)"],
+        ["Nov. 2016", "Ceinture verte"],
+        ["Mai 2018", "Ceinture bleue"],
+        ["Avr. 2019", "Ceinture bleue fédérale"]
+      ],
+      captions: ["Diplôme de ceinture bleue fédérale, 2019", "Diplôme de ceinture bleue, 2018", "Diplôme de ceinture verte, 2016", "Diplôme de ceinture orange, 2016", "Diplôme de ceinture jaune, 2015", "Attestation K-1, WMKF Italia, 2016"],
+      proofs: ["Diplômes de ceinture et attestation K-1"]
     },
     karate: {
       title: "Karaté",

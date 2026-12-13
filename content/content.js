@@ -565,11 +565,12 @@ window.PORTFOLIO = {
         },
         {
           id: "impress",
-          title: "IMPRESS Hackathon",
-          kind: "24-hour hackathon, INSAT Press Club",
+          title: "IMPRESS Hackathon, 2nd prize",
+          kind: "24-hour cinematography hackathon, INSAT Press Club",
           date: "",
           context: "Team of 4",
-          summary: "Took part in a 24-hour hackathon organised by the INSAT Press Club.",
+          badge: "2nd prize of 40+ teams",
+          summary: "A 24-hour cinematography hackathon organised by the INSAT Press Club. Our team made a short film and won second prize out of more than 40 teams.",
           role: "",
           facts: [],
           body: [],
@@ -743,11 +744,39 @@ window.PORTFOLIO = {
     {
       id: "sports",
       title: "Sports",
-      note: "Karate",
+      note: "Kickboxing, karate",
       icon: "fist",
       tier: 3,
-      tags: ["Karate", "Belts", "Events"],
+      tags: ["Kickboxing", "Karate", "Belts"],
       items: [
+        {
+          id: "kickboxing",
+          title: "Kickboxing",
+          kind: "Kram Team Fight Club · Association Tunisienne des Arts Martiaux",
+          date: "2015 – 2019",
+          context: "Tunis",
+          cover: "media/certificates/kickboxing-5.jpg",
+          summary: "Kickboxing at Kram Team Fight Club, from the yellow belt in 2015 to the federal blue belt in 2019. The diplomas are issued under the Tunisian Federation of Kick & Thai Boxing, Savate and associated disciplines.",
+          role: "",
+          facts: [
+            ["Nov 2015", "Yellow belt"],
+            ["Mar 2016", "Orange belt"],
+            ["Mar 2016", "K-1 attestation, World Martial Kombat Federation (WMKF Italia)"],
+            ["Nov 2016", "Green belt"],
+            ["May 2018", "Blue belt"],
+            ["Apr 2019", "Federal blue belt"]
+          ],
+          body: [],
+          media: [
+            { type: "image", src: "media/certificates/kickboxing-5.jpg", caption: "Federal blue belt diploma, 2019" },
+            { type: "image", src: "media/certificates/kickboxing-4.jpg", caption: "Blue belt diploma, 2018" },
+            { type: "image", src: "media/certificates/kickboxing-3.jpg", caption: "Green belt diploma, 2016" },
+            { type: "image", src: "media/certificates/kickboxing-2.jpg", caption: "Orange belt diploma, 2016" },
+            { type: "image", src: "media/certificates/kickboxing-1.jpg", caption: "Yellow belt diploma, 2015" },
+            { type: "image", src: "media/certificates/kickboxing-6.jpg", caption: "K-1 attestation, WMKF Italia, 2016" }
+          ],
+          proofs: [{ label: "Belt diplomas and K-1 attestation", file: "docs/certificates/kickboxing-kram-team.pdf", image: "media/certificates/kickboxing-5.jpg" }]
+        },
         {
           id: "karate",
           title: "Karate",
