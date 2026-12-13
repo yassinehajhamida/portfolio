@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio editor</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Portfolio editor</div>
+    <div class="langs" role="tablist" aria-label="Language">
+      <button data-lang="en" class="on">English</button>
+      <button data-lang="fr">Français</button>
+      <button data-lang="ar">العربية</button>
+    </div>
+    <div class="top-actions">
+      <span id="dirty" class="dirty" hidden>Unsaved changes</span>
+      <button id="btnPreview" class="ghost" title="Show or hide the preview">Preview</button>
+      <button id="btnCheck" class="ghost">Check</button>
+      <button id="btnRevert" class="ghost">Undo all</button>
+      <button id="btnSave" class="primary">Save</button>
+      <button id="btnPublish" class="ghost">Publish…</button>
+    </div>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="layout">
+    <nav id="side" class="side" aria-label="Sections"></nav>
+    <main id="editor" class="editor"></main>
+    <section id="previewPane" class="preview">
+      <div class="preview-bar">
+        <span>Live preview <small>(unsaved changes included)</small></span>
+        <button id="btnOpenSite" class="ghost small">Open in a tab</button>
+      </div>
+      <iframe id="preview" title="Preview"></iframe>
+    </section>
+  </div>
+
+  <datalist id="filelist"></datalist>
+  <div id="modal" class="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
