@@ -9,13 +9,18 @@ window.PORTFOLIO_I18N.fr = {
     role: "Élève ingénieur, Instrumentation et Maintenance Industrielle",
     school: "INSAT, Tunis",
     status: "Je cherche un stage d'été de 2 mois, 2027",
-    intro:
-      "Je construis des projets qui mêlent matériel et logiciel : un moniteur de CO2 avec son propre outil d'étalonnage et d'incertitude, une application de conduite reliée à l'OBD-II, et les enseignes néon et le site de ma petite entreprise, Dhawily.",
+    intro: "Je construis des projets qui mêlent matériel et logiciel : un moniteur de CO2 avec son propre outil d'étalonnage et d'incertitude, une application de conduite reliée à l'OBD-II, et les enseignes néon et le site de ma petite entreprise, Dhawily.",
     languages: "Arabe (langue maternelle) · Français (B1–B2) · Anglais (B1–B2) · Espagnol (A2)"
   },
 
   ui: {
-    nav: { work: "Travaux", journey: "Parcours", skills: "Compétences", contact: "Contact", cv: "Télécharger le CV" },
+    nav: {
+      work: "Travaux",
+      journey: "Parcours",
+      skills: "Compétences",
+      contact: "Contact",
+      cv: "Télécharger le CV"
+    },
     heroCv: "Télécharger le CV",
     heroContact: "Me contacter",
     foldersEyebrow: "Mes travaux",
@@ -46,15 +51,33 @@ window.PORTFOLIO_I18N.fr = {
       { t: "Embarqué et instrumentation", s: "Arduino · capteurs · étalonnage" },
       { t: "Dhawily", s: "CNC · néon · web" }
     ],
-    marquee: ["Instrumentation", "Systèmes embarqués", "Étalonnage et métrologie", "IoT", "Robotique", "Applications mobiles", "CNC et fabrication numérique", "UI/UX et médias"],
+    marquee: [
+      "Instrumentation",
+      "Systèmes embarqués",
+      "Étalonnage et métrologie",
+      "IoT",
+      "Robotique",
+      "Applications mobiles",
+      "CNC et fabrication numérique",
+      "UI/UX et médias"
+    ],
     about: {
       eyebrow: "À propos",
       title: "Le matériel, le logiciel, et le produit autour.",
       lead: "Je suis en quatrième année à l'INSAT, en cycle ingénieur Instrumentation et Maintenance Industrielle. Je construis des choses depuis l'enfance : un bras robotique à 13 ans, des compétitions de robotique, des applications mobiles, et aujourd'hui Dhawily, la petite entreprise d'enseignes néon que je gère avec un ami. J'aime les projets où un capteur, du code et un vrai utilisateur se rencontrent.",
       pillars: [
-        { h: "Ce que je construis", p: "Des appareils embarqués et des outils de mesure, des applications mobiles et des tableaux de bord, et la production CNC de vrais produits." },
-        { h: "Ma façon de travailler", p: "Du câblage à l'interface, jusqu'à la vidéo qui présente le projet. En équipe, je précise toujours ce que j'ai fait moi-même." },
-        { h: "Ce que je cherche", p: "Un stage de 2 mois à l'été 2027, en instrumentation, systèmes embarqués, automatisme, robotique ou Industrie 4.0." }
+        {
+          h: "Ce que je construis",
+          p: "Des appareils embarqués et des outils de mesure, des applications mobiles et des tableaux de bord, et la production CNC de vrais produits."
+        },
+        {
+          h: "Ma façon de travailler",
+          p: "Du câblage à l'interface, jusqu'à la vidéo qui présente le projet. En équipe, je précise toujours ce que j'ai fait moi-même."
+        },
+        {
+          h: "Ce que je cherche",
+          p: "Un stage de 2 mois à l'été 2027, en instrumentation, systèmes embarqués, automatisme, robotique ou Industrie 4.0."
+        }
       ]
     },
     journey: {
@@ -62,15 +85,79 @@ window.PORTFOLIO_I18N.fr = {
       title: "D'un bras robotique à 13 ans à l'école d'ingénieurs",
       lead: "Les grandes étapes, dans l'ordre.",
       steps: [
-        { tag: "2015 – 2018", h: "FabLab Jeunes Science", p: "Formations en électronique et en Arduino au FabLab Jeunes Science, dès 11 ans.", word: "FabLab" },
-        { tag: "Juillet 2017", h: "Échange scientifique en Allemagne", p: "À 13 ans, une semaine à Weißwasser, en Allemagne, avec le deuxième échange scientifique germano-tunisien de jeunes (LJBW Dresde).", word: "Allemagne" },
-        { tag: "2018", h: "Mon bras robotique à la télévision nationale", p: "Après une formation « Robot ARM » au FabLab, j'ai construit un bras robotique Arduino à 13 ans et je l'ai présenté à la télévision nationale. La même année : TUNIROBOTS avec l'équipe Black Bot.", word: "TV" },
-        { tag: "2023", h: "Baccalauréat et INSAT", p: "Baccalauréat Technique, mention Très Bien (17,93/20, 72e au niveau national), puis le cycle préparatoire de l'INSAT.", word: "Bac" },
-        { tag: "2023 – 2024", h: "Première application", p: "Winou, une plateforme de services développée avec Aziz Bounhas sous FlutterFlow et Flutter.", word: "Winou" },
-        { tag: "2024", h: "Dhawily", p: "Lancement d'une petite entreprise d'enseignes néon sur mesure : production CNC, design et médias, puis le site web.", word: "Dhawily" },
-        { tag: "2025 – 2026", h: "Cycle ingénieur IMI", p: "Haniny au Hackathon JE INSAT (top 4 sur 50+), le Smart Air Quality Monitor et le tableau de bord du risque d'inondation.", word: "INSAT" },
-        { tag: "2026", h: "Premier stage", p: "SIMOP Tunisie : modélisation 3D des outils de désherbage d'un robot agricole sous Fusion 360.", word: "SIMOP" },
-        { tag: "2027", h: "Prochaine étape : un stage d'été", p: "Je cherche un stage d'été de 2 mois entre IMI 4 et IMI 5.", word: "Maintenant", now: true }
+        {
+          tag: "2015 – 2018",
+          h: "FabLab Jeunes Science",
+          p: "Formations en électronique et en Arduino au FabLab Jeunes Science, dès 11 ans.",
+          word: "FabLab",
+          img: "media/certificates/jeunes-science-fablab-2.jpg",
+          link: "#/studies/fablab"
+        },
+        {
+          tag: "Juillet 2017",
+          h: "Échange scientifique en Allemagne",
+          p: "À 13 ans, une semaine à Weißwasser, en Allemagne, avec le deuxième échange scientifique germano-tunisien de jeunes (LJBW Dresde).",
+          word: "Allemagne",
+          img: "media/certificates/ljbw-dresden-2017-1.jpg",
+          link: "#/awards/ljbw"
+        },
+        {
+          tag: "2018",
+          h: "Mon bras robotique à la télévision nationale",
+          p: "Après une formation « Robot ARM » au FabLab, j'ai construit un bras robotique Arduino à 13 ans et je l'ai présenté à la télévision nationale. La même année : TUNIROBOTS avec l'équipe Black Bot.",
+          word: "TV",
+          img: "media/robotic-arm/tv-wide.jpg",
+          link: "#/awards/tv"
+        },
+        {
+          tag: "2023",
+          h: "Baccalauréat et INSAT",
+          p: "Baccalauréat Technique, mention Très Bien (17,93/20, 72e au niveau national), puis le cycle préparatoire de l'INSAT.",
+          word: "Bac",
+          icon: "cap",
+          link: "#/studies/bac"
+        },
+        {
+          tag: "2023 – 2024",
+          h: "Première application",
+          p: "Winou, une plateforme de services développée avec Aziz Bounhas sous FlutterFlow et Flutter.",
+          word: "Winou",
+          img: "media/winou/logo.jpg",
+          link: "#/projects/winou"
+        },
+        {
+          tag: "2024",
+          h: "Dhawily",
+          p: "Lancement d'une petite entreprise d'enseignes néon sur mesure : production CNC, design et médias, puis le site web.",
+          word: "Dhawily",
+          img: "media/dhawily/neon-logo-held.jpg",
+          link: "#/experience/dhawily"
+        },
+        {
+          tag: "2025 – 2026",
+          h: "Cycle ingénieur IMI",
+          p: "Haniny au Hackathon JE INSAT (top 4 sur 50+), le Smart Air Quality Monitor et le tableau de bord du risque d'inondation.",
+          word: "INSAT",
+          img: "media/haniny/stage.jpg",
+          link: "#/studies/insat"
+        },
+        {
+          tag: "2026",
+          h: "Premier stage",
+          p: "SIMOP Tunisie : modélisation 3D des outils de désherbage d'un robot agricole sous Fusion 360.",
+          word: "SIMOP",
+          icon: "briefcase",
+          link: "#/experience/simop"
+        },
+        {
+          tag: "2027",
+          h: "Prochaine étape : un stage d'été",
+          p: "Je cherche un stage d'été de 2 mois entre IMI 4 et IMI 5.",
+          word: "Maintenant",
+          now: true,
+          img: "media/profile/portrait.jpg",
+          link: "#/contact"
+        }
       ]
     },
     skills: {
@@ -78,12 +165,44 @@ window.PORTFOLIO_I18N.fr = {
       title: "Les outils que j'utilise",
       lead: "Classés selon ce que j'en ai réellement fait.",
       groups: [
-        { h: "Embarqué et instrumentation", icon: "chip", chips: ["Arduino (Nano, Uno)", "Sensirion SCD40", "OLED, I2C", "OBD-II", "Modules GPS", "Soudure, plaques d'essai", "Étalonnage, incertitude (GUM)"] },
-        { h: "Programmation", icon: "code", chips: ["C (Arduino)", "Dart / Flutter", "JavaScript", "React", "Next.js", "HTML / CSS"] },
-        { h: "CAO et fabrication", icon: "tool", chips: ["Fusion 360", "Découpe et gravure CNC", "LED Neon Flex", "Illustrator pour fichiers CNC"] },
-        { h: "Applications et tableaux de bord", icon: "phone", chips: ["Flutter", "FlutterFlow", "Tableaux de bord React", "Sites Next.js"] },
-        { h: "Design et médias", icon: "pen", chips: ["UI/UX", "Photoshop", "Illustrator", "After Effects", "Premiere Pro"] },
-        { h: "Langues", icon: "globe", chips: ["Arabe (maternelle)", "Français B1–B2", "Anglais B1–B2", "Espagnol A2"] }
+        {
+          h: "Embarqué et instrumentation",
+          icon: "chip",
+          chips: [
+            "Arduino (Nano, Uno)",
+            "Sensirion SCD40",
+            "OLED, I2C",
+            "OBD-II",
+            "Modules GPS",
+            "Soudure, plaques d'essai",
+            "Étalonnage, incertitude (GUM)"
+          ]
+        },
+        {
+          h: "Programmation",
+          icon: "code",
+          chips: ["C (Arduino)", "Dart / Flutter", "JavaScript", "React", "Next.js", "HTML / CSS"]
+        },
+        {
+          h: "CAO et fabrication",
+          icon: "tool",
+          chips: ["Fusion 360", "Découpe et gravure CNC", "LED Neon Flex", "Illustrator pour fichiers CNC"]
+        },
+        {
+          h: "Applications et tableaux de bord",
+          icon: "phone",
+          chips: ["Flutter", "FlutterFlow", "Tableaux de bord React", "Sites Next.js"]
+        },
+        {
+          h: "Design et médias",
+          icon: "pen",
+          chips: ["UI/UX", "Photoshop", "Illustrator", "After Effects", "Premiere Pro"]
+        },
+        {
+          h: "Langues",
+          icon: "globe",
+          chips: ["Arabe (maternelle)", "Français B1–B2", "Anglais B1–B2", "Espagnol A2"]
+        }
       ]
     },
     numbers: {
@@ -102,12 +221,36 @@ window.PORTFOLIO_I18N.fr = {
   },
 
   folders: {
-    projects: { title: "Projets", note: "Matériel, logiciel et applications", tags: ["Embarqué", "Instrumentation", "Applis", "Robotique"] },
-    experience: { title: "Expérience", note: "Stage, entreprise, clubs", tags: ["Stage", "Fondateur", "Médias"] },
-    studies: { title: "Études", note: "L'INSAT et avant", tags: ["Ingénieur", "Baccalauréat", "Formations"] },
-    design: { title: "Design et visuels", note: "Identité, UI, vidéo", tags: ["Identité", "UI/UX", "Motion", "Photo"] },
-    awards: { title: "Prix et attestations", note: "Compétitions et justificatifs", tags: ["Compétitions", "Attestations", "TV"] },
-    sports: { title: "Sport", note: "Kickboxing, karaté", tags: ["Kickboxing", "Karaté", "Ceintures"] }
+    projects: {
+      title: "Projets",
+      note: "Matériel, logiciel et applications",
+      tags: ["Embarqué", "Instrumentation", "Applis", "Robotique"]
+    },
+    experience: {
+      title: "Expérience",
+      note: "Stage, entreprise, clubs",
+      tags: ["Stage", "Fondateur", "Médias"]
+    },
+    studies: {
+      title: "Études",
+      note: "L'INSAT et avant",
+      tags: ["Ingénieur", "Baccalauréat", "Formations"]
+    },
+    design: {
+      title: "Design et visuels",
+      note: "Identité, UI, vidéo",
+      tags: ["Identité", "UI/UX", "Motion", "Photo"]
+    },
+    awards: {
+      title: "Prix et attestations",
+      note: "Compétitions et justificatifs",
+      tags: ["Compétitions", "Attestations", "TV"]
+    },
+    sports: {
+      title: "Sport",
+      note: "Kickboxing, karaté",
+      tags: ["Kickboxing", "Karaté", "Ceintures"]
+    }
   },
 
   items: {
@@ -181,8 +324,17 @@ window.PORTFOLIO_I18N.fr = {
         ["Événement", "GenAIxRobotics Challenge, NRW (IEEE)"],
         ["Mon rôle", "Mécanique, câblage, tout le code (avec Oussema)"]
       ],
-      body: ["Le défi : commander un vrai robot à la voix. Les commandes passent par un modèle d'IA générative qui les transforme en actions exécutées en direct. Notre équipe a gagné le défi technique."],
-      captions: ["Sur scène avec l'équipe et le chèque de 1 000 DT de la 1re place", "Le robot pendant le passage en direct sur le terrain du challenge", "Le robot sur le terrain, puis l'équipe devant l'ordinateur", "Annonce de la 1re place sur scène", "La base du robot pendant le montage", "Annonce du challenge"],
+      body: [
+        "Le défi : commander un vrai robot à la voix. Les commandes passent par un modèle d'IA générative qui les transforme en actions exécutées en direct. Notre équipe a gagné le défi technique."
+      ],
+      captions: [
+        "Sur scène avec l'équipe et le chèque de 1 000 DT de la 1re place",
+        "Le robot pendant le passage en direct sur le terrain du challenge",
+        "Le robot sur le terrain, puis l'équipe devant l'ordinateur",
+        "Annonce de la 1re place sur scène",
+        "La base du robot pendant le montage",
+        "Annonce du challenge"
+      ],
       links: ["Code du robot (GitHub)"]
     },
     flood: {
@@ -192,8 +344,15 @@ window.PORTFOLIO_I18N.fr = {
       summary: "Un tableau de bord en ligne qui calcule le risque d'inondation pour chacun des 24 gouvernorats de Tunisie à partir de la météo actuelle.",
       role: "Mon propre projet, créé après les inondations de 2025 en Tunisie pour avertir les gens du risque dans leur région.",
       facts: [["Couverture", "24 gouvernorats"], ["Technologies", "React, météo en direct"], ["Statut", "En ligne"]],
-      body: ["Il récupère la météo en direct (pluie sur 1 à 48 heures, intensité, saturation des sols) et la combine à la vulnérabilité de chaque région pour obtenir un score de risque. Il affiche aussi l'état de maintenance (GMAO) et l'historique des inondations de chaque région, de la crue de la Medjerda en 2003 aux tempêtes récentes."],
-      captions: ["Vue d'une région", "Formule du score et contributions", "Pluie et saturation", "Vue d'ensemble des gouvernorats"],
+      body: [
+        "Il récupère la météo en direct (pluie sur 1 à 48 heures, intensité, saturation des sols) et la combine à la vulnérabilité de chaque région pour obtenir un score de risque. Il affiche aussi l'état de maintenance (GMAO) et l'historique des inondations de chaque région, de la crue de la Medjerda en 2003 aux tempêtes récentes."
+      ],
+      captions: [
+        "Vue d'une région",
+        "Formule du score et contributions",
+        "Pluie et saturation",
+        "Vue d'ensemble des gouvernorats"
+      ],
       links: ["Ouvrir le tableau de bord"]
     },
     "dhawily-website": {
@@ -201,12 +360,16 @@ window.PORTFOLIO_I18N.fr = {
       context: "Développé avec Aziz Bounhas pour Dhawily",
       summary: "Le site de mon entreprise d'enseignes néon : le client dessine son enseigne, voit le prix en direct, et le site produit le fichier CNC utilisé en production.",
       role: "J'ai co-développé le site avec Aziz Bounhas et conçu la campagne de lancement.",
-      facts: [["Technologies", "Next.js, génération SVG"], ["Langues", "Français et anglais"], ["Équipe", "Yassine Haj Hamida, Aziz Bounhas"]],
+      facts: [
+        ["Technologies", "Next.js, génération SVG"],
+        ["Langues", "Français et anglais"],
+        ["Équipe", "Yassine Haj Hamida, Aziz Bounhas"]
+      ],
       body: [
         "Le configurateur a 4 étapes : texte, style (couleur et police), taille, et un aperçu chez vous. L'enseigne s'allume en direct avec ses dimensions et le prix en TND. 12 couleurs de néon, appliquées à toute l'enseigne ou lettre par lettre.",
         "Le site génère aussi le fichier CNC qui sert à fabriquer l'enseigne, sans devis ni préparation manuelle. Il fonctionne sur mobile."
       ],
-      captions: ["Configurateur, étape 2 : couleur et police, avec prix en direct", "Page d'accueil", "Version mobile", "Publication de lancement que j'ai conçue", "Le site sur ordinateur et téléphone"],
+      captions: ["Page d'accueil", "Version mobile", "Publication de lancement que j'ai conçue"],
       links: ["Visiter dhawily.tn", "Code (GitHub d'Aziz)"]
     },
     wassalni: {
@@ -215,8 +378,11 @@ window.PORTFOLIO_I18N.fr = {
       summary: "Le suivi des bus de Tunis en temps réel : des modules GPS sur les véhicules et une application qui donne le meilleur trajet et les arrêts.",
       role: "J'ai conçu le logo et travaillé sur le prototype.",
       facts: [["Technologies", "FlutterFlow, Flutter, modules GPS, cartes"], ["Statut", "Prototype"]],
-      body: ["Les modules GPS installés sur les véhicules envoient leur position. L'application combine ces positions avec les données des stations et les cartes pour proposer le meilleur trajet et les arrêts."],
-      captions: ["Logo, latin et arabe", "Animation du logo", "Icône de l'application sur un écran d'accueil"]
+      body: [
+        "Les modules GPS installés sur les véhicules envoient leur position. L'application combine ces positions avec les données des stations et les cartes pour proposer le meilleur trajet et les arrêts."
+      ],
+      captions: ["Logo, latin et arabe", "Animation du logo", "Icône de l'application sur un écran d'accueil"],
+      links: ["Mobile app code (GitHub)"]
     },
     winou: {
       kind: "Application mobile · FlutterFlow",
@@ -225,7 +391,9 @@ window.PORTFOLIO_I18N.fr = {
       summary: "Une plateforme mobile pour trouver, réserver et payer des prestataires de services en Tunisie, du bricolage aux cours particuliers.",
       role: "Développée avec Aziz Bounhas. J'ai réalisé le logo, l'icône et les maquettes.",
       facts: [["Technologies", "FlutterFlow, Flutter"], ["Résultat", "N'a pas décollé"]],
-      body: ["L'application n'a pas trouvé son marché. Elle m'a beaucoup appris : construire une application de bout en bout, vérifier un marché avant de développer, et savoir quand s'arrêter."],
+      body: [
+        "L'application n'a pas trouvé son marché. Elle m'a beaucoup appris : construire une application de bout en bout, vérifier un marché avant de développer, et savoir quand s'arrêter."
+      ],
       captions: ["Maquette de la fiche sur le store", "Maquette d'affiche", "Logo", "Icône de l'application"]
     },
     "robotic-arm": {
@@ -244,8 +412,14 @@ window.PORTFOLIO_I18N.fr = {
       date: "29 juin – 29 juillet 2026",
       summary: "Un stage d'un mois dans un centre de maintenance informatique certifié ISO 9001, sur une étude pour un robot agricole.",
       role: "Stagiaire au département technique.",
-      facts: [["Sujet", "Robot agricole, outils de désherbage"], ["Outil", "Autodesk Fusion 360"], ["Livré", "Rapport écrit et modèles 3D"]],
-      body: ["L'étude sortait du travail habituel de maintenance informatique de l'entreprise. J'ai commencé la structuration et la modélisation 3D des outils de désherbage du robot sous Fusion 360, et j'ai remis un rapport écrit avec les modèles 3D à la fin du stage."],
+      facts: [
+        ["Sujet", "Robot agricole, outils de désherbage"],
+        ["Outil", "Autodesk Fusion 360"],
+        ["Livré", "Rapport écrit et modèles 3D"]
+      ],
+      body: [
+        "L'étude sortait du travail habituel de maintenance informatique de l'entreprise. J'ai commencé la structuration et la modélisation 3D des outils de désherbage du robot sous Fusion 360, et j'ai remis un rapport écrit avec les modèles 3D à la fin du stage."
+      ],
       proofs: ["Attestation de stage"]
     },
     dhawily: {
@@ -264,7 +438,14 @@ window.PORTFOLIO_I18N.fr = {
         "Je fabrique les enseignes : je prépare les designs sous Illustrator, je découpe et grave l'acrylique sur la machine CNC et j'assemble le LED Neon Flex. Je fais aussi tout le design et les médias : logo, identité visuelle, publications, photos et vidéos des produits.",
         "Avec Aziz, j'ai construit dhawily.tn, où le client dessine son enseigne et où le site génère le fichier CNC. Je travaille maintenant sur un outil qui transforme un texte ou une image en tracé CNC respectant les contraintes du Neon Flex (rayon de courbure, continuité des segments, largeur du canal). Il n'est pas encore terminé."
       ],
-      captions: ["Le logo Dhawily en néon", "Enseigne pour Tunisie Telecom", "Enseigne pour Enactus ISGT", "Enseigne pour Stay Ondeen", "Photo produit", "Sweat que j'ai dessiné, environ 100 vendus"]
+      captions: [
+        "Le logo Dhawily en néon",
+        "Enseigne pour Tunisie Telecom",
+        "Enseigne pour Enactus ISGT",
+        "Enseigne pour Stay Ondeen",
+        "Photo produit",
+        "Sweat que j'ai dessiné"
+      ]
     },
     interact: {
       kind: "Membre · Médias",
@@ -327,7 +508,13 @@ window.PORTFOLIO_I18N.fr = {
       context: "Hackathon JE INSAT",
       summary: "Tous les écrans de l'application Haniny, son logo bilingue, son icône et la vidéo promo.",
       role: "Tout réalisé par moi, dans une équipe de 5.",
-      captions: ["Écrans de l'application", "Logo, latin et arabe", "Icône sur un écran d'accueil", "Vidéo promo", "Écran titre"],
+      captions: [
+        "Écrans de l'application",
+        "Logo, latin et arabe",
+        "Icône sur un écran d'accueil",
+        "Vidéo promo",
+        "Écran titre"
+      ],
       links: ["Voir le projet"]
     },
     "wassalni-logo": {
@@ -366,7 +553,10 @@ window.PORTFOLIO_I18N.fr = {
       context: "Équipe",
       summary: "Première place et prix du défi technique de 1 000 DT avec notre robot commandé à la voix.",
       role: "Mécanique, câblage, et tout le code avec mon frère Oussema.",
-      captions: ["Sur scène avec l'équipe et le chèque de 1 000 DT de la 1re place", "Annonce de la 1re place sur scène"],
+      captions: [
+        "Sur scène avec l'équipe et le chèque de 1 000 DT de la 1re place",
+        "Annonce de la 1re place sur scène"
+      ],
       links: ["Voir le robot"]
     },
     "je-insat": {
@@ -422,7 +612,14 @@ window.PORTFOLIO_I18N.fr = {
         ["Mai 2018", "Ceinture bleue"],
         ["Avr. 2019", "Ceinture bleue fédérale"]
       ],
-      captions: ["Diplôme de ceinture bleue fédérale, 2019", "Diplôme de ceinture bleue, 2018", "Diplôme de ceinture verte, 2016", "Diplôme de ceinture orange, 2016", "Diplôme de ceinture jaune, 2015", "Attestation K-1, WMKF Italia, 2016"],
+      captions: [
+        "Diplôme de ceinture bleue fédérale, 2019",
+        "Diplôme de ceinture bleue, 2018",
+        "Diplôme de ceinture verte, 2016",
+        "Diplôme de ceinture orange, 2016",
+        "Diplôme de ceinture jaune, 2015",
+        "Attestation K-1, WMKF Italia, 2016"
+      ],
       proofs: ["Diplômes de ceinture et attestation K-1"]
     },
     karate: {
@@ -433,7 +630,11 @@ window.PORTFOLIO_I18N.fr = {
         ["Mai 2010", "Ceinture orange, 4e kyu"],
         ["Mai 2014", "14e édition de karaté, centre culturel et sportif d'El Menzah 6"]
       ],
-      captions: ["Diplôme de ceinture jaune, 2010", "Diplôme de ceinture orange, 2010", "Attestation de participation, 2014"],
+      captions: [
+        "Diplôme de ceinture jaune, 2010",
+        "Diplôme de ceinture orange, 2010",
+        "Attestation de participation, 2014"
+      ],
       proofs: ["Diplômes de ceinture et attestation de participation"]
     }
   }

@@ -13,8 +13,7 @@ window.PORTFOLIO = {
     role: "Engineering student, Industrial Instrumentation & Maintenance",
     school: "INSAT, Tunis",
     status: "Looking for a 2-month summer internship, 2027",
-    intro:
-      "I build things that mix hardware and software: a CO2 monitor with its own calibration and uncertainty tool, an OBD-II driving app, and the neon signs and website of my small business, Dhawily.",
+    intro: "I build things that mix hardware and software: a CO2 monitor with its own calibration and uncertainty tool, an OBD-II driving app, and the neon signs and website of my small business, Dhawily.",
     location: "La Goulette, Tunis, Tunisia",
     photo: "media/profile/portrait.jpg",
     email: "hajhmidayassine@gmail.com",
@@ -24,8 +23,6 @@ window.PORTFOLIO = {
     languages: "Arabic (native) · French (B1–B2) · English (B1–B2) · Spanish (A2)"
   },
 
-
-  /* Interface words (buttons, section names). Translations in content/fr.js and content/ar.js */
   ui: {
     nav: { work: "Work", journey: "Journey", skills: "Skills", contact: "Contact", cv: "Download CV" },
     heroCv: "Download CV",
@@ -48,7 +45,6 @@ window.PORTFOLIO = {
     footer: "Designed and built by Yassine."
   },
 
-  /* Sections of the home page */
   home: {
     stats: [
       { n: "72nd", l: "Baccalaureate, national rank" },
@@ -59,15 +55,33 @@ window.PORTFOLIO = {
       { t: "Embedded & instrumentation", s: "Arduino · sensors · calibration" },
       { t: "Dhawily", s: "CNC · neon · web" }
     ],
-    marquee: ["Instrumentation", "Embedded systems", "Calibration & metrology", "IoT", "Robotics", "Mobile apps", "CNC & digital manufacturing", "UI/UX & media"],
+    marquee: [
+      "Instrumentation",
+      "Embedded systems",
+      "Calibration & metrology",
+      "IoT",
+      "Robotics",
+      "Mobile apps",
+      "CNC & digital manufacturing",
+      "UI/UX & media"
+    ],
     about: {
       eyebrow: "About",
       title: "Hardware, software, and the product around them.",
       lead: "I'm in my fourth year at INSAT, in the Industrial Instrumentation and Maintenance engineering cycle. I've been building things since I was a kid: a robotic arm at 13, robotics events, mobile apps, and now Dhawily, the small neon sign business I run with a friend. I like projects where a sensor, some code and a real user meet.",
       pillars: [
-        { h: "What I build", p: "Embedded devices and measurement tools, mobile apps and dashboards, and the CNC production of real products." },
-        { h: "How I work", p: "From the wiring to the interface and the video that presents it. In team projects I say exactly what my part was." },
-        { h: "What I'm looking for", p: "A 2-month internship in summer 2027, in instrumentation, embedded systems, automation, robotics or Industry 4.0." }
+        {
+          h: "What I build",
+          p: "Embedded devices and measurement tools, mobile apps and dashboards, and the CNC production of real products."
+        },
+        {
+          h: "How I work",
+          p: "From the wiring to the interface and the video that presents it. In team projects I say exactly what my part was."
+        },
+        {
+          h: "What I'm looking for",
+          p: "A 2-month internship in summer 2027, in instrumentation, embedded systems, automation, robotics or Industry 4.0."
+        }
       ]
     },
     journey: {
@@ -75,15 +89,79 @@ window.PORTFOLIO = {
       title: "From a robotic arm at 13 to engineering school",
       lead: "The main steps, in order.",
       steps: [
-        { tag: "2015 – 2018", h: "FabLab Jeunes Science", p: "Electronics and Arduino training at the FabLab Jeunes Science, from age 11.", word: "FabLab", img: "media/certificates/jeunes-science-fablab-2.jpg", link: "#/studies/fablab" },
-        { tag: "July 2017", h: "Youth science exchange in Germany", p: "At 13, a week in Weißwasser, Germany, with the second German-Tunisian youth science exchange (LJBW Dresden).", word: "Germany", img: "media/certificates/ljbw-dresden-2017-1.jpg", link: "#/awards/ljbw" },
-        { tag: "2018", h: "My robotic arm on national TV", p: "After a robot-arm training at the FabLab, I built an Arduino robotic arm at 13 and presented it on national TV. Same year: TUNIROBOTS with team Black Bot.", word: "TV", img: "media/robotic-arm/tv-wide.jpg", link: "#/awards/tv" },
-        { tag: "2023", h: "Baccalaureate and INSAT", p: "Baccalaureate in Technology with highest honours (17.93/20, 72nd nationally), then INSAT's preparatory cycle.", word: "Bac", icon: "cap", link: "#/studies/bac" },
-        { tag: "2023 – 2024", h: "First app", p: "Winou, a services marketplace built with Aziz Bounhas in FlutterFlow and Flutter.", word: "Winou", img: "media/winou/logo.jpg", link: "#/projects/winou" },
-        { tag: "2024", h: "Dhawily", p: "Started a small custom neon sign business: CNC production, design and media, then the website.", word: "Dhawily", img: "media/dhawily/neon-logo-held.jpg", link: "#/experience/dhawily" },
-        { tag: "2025 – 2026", h: "Engineering cycle, IMI", p: "Haniny at the JE INSAT Hackathon (top 4 of 50+), the Smart Air Quality Monitor and the Flood-Risk Dashboard.", word: "INSAT", img: "media/haniny/stage.jpg", link: "#/studies/insat" },
-        { tag: "2026", h: "First internship", p: "SIMOP Tunisie: 3D modelling of the weeding tools of an agricultural robot in Fusion 360.", word: "SIMOP", icon: "briefcase", link: "#/experience/simop" },
-        { tag: "2027", h: "Next: a summer internship", p: "Looking for a 2-month summer internship between IMI 4 and IMI 5.", word: "Now", img: "media/profile/portrait.jpg", now: true, link: "#/contact" }
+        {
+          tag: "2015 – 2018",
+          h: "FabLab Jeunes Science",
+          p: "Electronics and Arduino training at the FabLab Jeunes Science, from age 11.",
+          word: "FabLab",
+          img: "media/certificates/jeunes-science-fablab-2.jpg",
+          link: "#/studies/fablab"
+        },
+        {
+          tag: "July 2017",
+          h: "Youth science exchange in Germany",
+          p: "At 13, a week in Weißwasser, Germany, with the second German-Tunisian youth science exchange (LJBW Dresden).",
+          word: "Germany",
+          img: "media/certificates/ljbw-dresden-2017-1.jpg",
+          link: "#/awards/ljbw"
+        },
+        {
+          tag: "2018",
+          h: "My robotic arm on national TV",
+          p: "After a robot-arm training at the FabLab, I built an Arduino robotic arm at 13 and presented it on national TV. Same year: TUNIROBOTS with team Black Bot.",
+          word: "TV",
+          img: "media/robotic-arm/tv-wide.jpg",
+          link: "#/awards/tv"
+        },
+        {
+          tag: "2023",
+          h: "Baccalaureate and INSAT",
+          p: "Baccalaureate in Technology with highest honours (17.93/20, 72nd nationally), then INSAT's preparatory cycle.",
+          word: "Bac",
+          icon: "cap",
+          link: "#/studies/bac"
+        },
+        {
+          tag: "2023 – 2024",
+          h: "First app",
+          p: "Winou, a services marketplace built with Aziz Bounhas in FlutterFlow and Flutter.",
+          word: "Winou",
+          img: "media/winou/logo.jpg",
+          link: "#/projects/winou"
+        },
+        {
+          tag: "2024",
+          h: "Dhawily",
+          p: "Started a small custom neon sign business: CNC production, design and media, then the website.",
+          word: "Dhawily",
+          img: "media/dhawily/neon-logo-held.jpg",
+          link: "#/experience/dhawily"
+        },
+        {
+          tag: "2025 – 2026",
+          h: "Engineering cycle, IMI",
+          p: "Haniny at the JE INSAT Hackathon (top 4 of 50+), the Smart Air Quality Monitor and the Flood-Risk Dashboard.",
+          word: "INSAT",
+          img: "media/haniny/stage.jpg",
+          link: "#/studies/insat"
+        },
+        {
+          tag: "2026",
+          h: "First internship",
+          p: "SIMOP Tunisie: 3D modelling of the weeding tools of an agricultural robot in Fusion 360.",
+          word: "SIMOP",
+          icon: "briefcase",
+          link: "#/experience/simop"
+        },
+        {
+          tag: "2027",
+          h: "Next: a summer internship",
+          p: "Looking for a 2-month summer internship between IMI 4 and IMI 5.",
+          word: "Now",
+          img: "media/profile/portrait.jpg",
+          now: true,
+          link: "#/contact"
+        }
       ]
     },
     skills: {
@@ -91,12 +169,44 @@ window.PORTFOLIO = {
       title: "Tools I use",
       lead: "Grouped by what I've actually used them for.",
       groups: [
-        { h: "Embedded & instrumentation", icon: "chip", chips: ["Arduino (Nano, Uno)", "Sensirion SCD40", "OLED, I2C", "OBD-II", "GPS modules", "Soldering, breadboards", "Calibration, GUM uncertainty"] },
-        { h: "Programming", icon: "code", chips: ["C (Arduino)", "Dart / Flutter", "JavaScript", "React", "Next.js", "HTML / CSS"] },
-        { h: "CAD & manufacturing", icon: "tool", chips: ["Fusion 360", "CNC cutting and engraving", "LED Neon Flex", "Illustrator for CNC files"] },
-        { h: "Apps & dashboards", icon: "phone", chips: ["Flutter", "FlutterFlow", "React dashboards", "Next.js sites"] },
-        { h: "Design & media", icon: "pen", chips: ["UI/UX", "Photoshop", "Illustrator", "After Effects", "Premiere Pro"] },
-        { h: "Languages", icon: "globe", chips: ["Arabic (native)", "French B1–B2", "English B1–B2", "Spanish A2"] }
+        {
+          h: "Embedded & instrumentation",
+          icon: "chip",
+          chips: [
+            "Arduino (Nano, Uno)",
+            "Sensirion SCD40",
+            "OLED, I2C",
+            "OBD-II",
+            "GPS modules",
+            "Soldering, breadboards",
+            "Calibration, GUM uncertainty"
+          ]
+        },
+        {
+          h: "Programming",
+          icon: "code",
+          chips: ["C (Arduino)", "Dart / Flutter", "JavaScript", "React", "Next.js", "HTML / CSS"]
+        },
+        {
+          h: "CAD & manufacturing",
+          icon: "tool",
+          chips: ["Fusion 360", "CNC cutting and engraving", "LED Neon Flex", "Illustrator for CNC files"]
+        },
+        {
+          h: "Apps & dashboards",
+          icon: "phone",
+          chips: ["Flutter", "FlutterFlow", "React dashboards", "Next.js sites"]
+        },
+        {
+          h: "Design & media",
+          icon: "pen",
+          chips: ["UI/UX", "Photoshop", "Illustrator", "After Effects", "Premiere Pro"]
+        },
+        {
+          h: "Languages",
+          icon: "globe",
+          chips: ["Arabic (native)", "French B1–B2", "English B1–B2", "Spanish A2"]
+        }
       ]
     },
     numbers: {
@@ -113,16 +223,7 @@ window.PORTFOLIO = {
       lead: "I'm looking for a 2-month internship in summer 2027, in instrumentation, embedded systems, automation, robotics or Industry 4.0. I'm also open to remote work."
     }
   },
-  /*
-    Each folder:
-      id, title, note (small text on the folder), tags (small words on the front),
-      hidden: true to hide it, items: [...]
-    Each item:
-      id, title, kind, date, context, summary, role, facts: [[label, value]],
-      body: [paragraphs], media: [{type: "image"|"video", src, poster, caption}],
-      links: [{label, url}], proofs: [{label, file, image}], hidden
-    Order on the page = order in this file.
-  */
+
   folders: [
     {
       id: "projects",
@@ -138,10 +239,8 @@ window.PORTFOLIO = {
           date: "2025 – 2026",
           context: "INSAT personal project (PPP)",
           cover: "media/air-quality/device-oled.jpg",
-          summary:
-            "An Arduino Nano with a Sensirion SCD40 sensor and an OLED screen that measures CO2, temperature and humidity, with a calibration assistant that works out the measurement uncertainty.",
-          role:
-            "I built all of it: hardware, firmware and dashboard. Oussema Joudi helped write the report and present the pitch.",
+          summary: "An Arduino Nano with a Sensirion SCD40 sensor and an OLED screen that measures CO2, temperature and humidity, with a calibration assistant that works out the measurement uncertainty.",
+          role: "I built all of it: hardware, firmware and dashboard. Oussema Joudi helped write the report and present the pitch.",
           facts: [
             ["Board", "Arduino Nano"],
             ["Sensor", "Sensirion SCD40 (CO2, temperature, humidity)"],
@@ -155,16 +254,47 @@ window.PORTFOLIO = {
             "It is a teaching prototype, not certified calibration software. The video below runs the calibration mode on simulated data."
           ],
           media: [
-            { type: "image", src: "media/air-quality/device-oled.jpg", caption: "The device running: 21.0 °C, 65.3 %RH and 908 ppm CO2 on the OLED" },
-            { type: "image", src: "media/air-quality/wiring-diagram.jpg", caption: "Wiring: Arduino Nano, SCD40 and OLED on the I2C bus" },
-            { type: "video", src: "media/air-quality/calibration-demo.mp4", poster: "media/air-quality/calibration-demo-poster.jpg", caption: "Walkthrough of the calibration mode (simulated data, 2 min)" },
-            { type: "image", src: "media/air-quality/calibration-live-readings.jpg", caption: "Live readings and session controls" },
-            { type: "image", src: "media/air-quality/calibration-measurement-stats.jpg", caption: "Series statistics: mean G, sr and sR" },
-            { type: "image", src: "media/air-quality/calibration-uncertainty-inputs.jpg", caption: "Correction inputs and the start of the uncertainty budget" },
-            { type: "image", src: "media/air-quality/dashboard-session.jpg", caption: "Session view of the dashboard" },
+            {
+              type: "image",
+              src: "media/air-quality/device-oled.jpg",
+              caption: "The device running: 21.0 °C, 65.3 %RH and 908 ppm CO2 on the OLED"
+            },
+            {
+              type: "image",
+              src: "media/air-quality/wiring-diagram.jpg",
+              caption: "Wiring: Arduino Nano, SCD40 and OLED on the I2C bus"
+            },
+            {
+              type: "video",
+              src: "media/air-quality/calibration-demo.mp4",
+              poster: "media/air-quality/calibration-demo-poster.jpg",
+              caption: "Walkthrough of the calibration mode (simulated data, 2 min)"
+            },
+            {
+              type: "image",
+              src: "media/air-quality/calibration-live-readings.jpg",
+              caption: "Live readings and session controls"
+            },
+            {
+              type: "image",
+              src: "media/air-quality/calibration-measurement-stats.jpg",
+              caption: "Series statistics: mean G, sr and sR"
+            },
+            {
+              type: "image",
+              src: "media/air-quality/calibration-uncertainty-inputs.jpg",
+              caption: "Correction inputs and the start of the uncertainty budget"
+            },
+            {
+              type: "image",
+              src: "media/air-quality/dashboard-session.jpg",
+              caption: "Session view of the dashboard"
+            },
             { type: "image", src: "media/air-quality/poster.jpg", caption: "Project poster" },
             { type: "image", src: "media/air-quality/ppp-report.jpg", caption: "Handing in the PPP report" }
-          ]
+          ],
+          links: [],
+          proofs: []
         },
         {
           id: "haniny",
@@ -174,10 +304,8 @@ window.PORTFOLIO = {
           context: "JE INSAT Hackathon, team of 5",
           badge: "Top 4 of 50+ teams",
           cover: "media/haniny/ui-screens-mockup.jpg",
-          summary:
-            "A Flutter app that reads car data through an OBD-II adapter, scores how you drive and matches you with insurance offers that fit your score.",
-          role:
-            "I designed every screen of the app and its icon, connected the app to the OBD-II adapter, filmed and edited the promo video, and gave the presentation on the main stage.",
+          summary: "A Flutter app that reads car data through an OBD-II adapter, scores how you drive and matches you with insurance offers that fit your score.",
+          role: "I designed every screen of the app and its icon, connected the app to the OBD-II adapter, filmed and edited the promo video, and gave the presentation on the main stage.",
           facts: [
             ["Result", "Top 4 of 50+ teams, main-stage pitch"],
             ["Team", "5 people"],
@@ -190,16 +318,36 @@ window.PORTFOLIO = {
             "My mockups also include trip metrics and predictive maintenance notifications (tyres, oil change, brake pads, battery). The values in the mockups are sample data."
           ],
           media: [
-            { type: "video", src: "media/haniny/promo.mp4", poster: "media/haniny/promo-title.jpg", caption: "Promo video I filmed and edited (60 s)" },
-            { type: "image", src: "media/haniny/ui-screens-mockup.jpg", caption: "Three of the screens I designed" },
-            { type: "image", src: "media/haniny/stage.jpg", caption: "Our team on the JE INSAT Hackathon stage" },
-            { type: "image", src: "media/haniny/app-in-car-dashboard.jpg", caption: "The app running in the car" },
+            {
+              type: "video",
+              src: "media/haniny/promo.mp4",
+              poster: "media/haniny/promo-title.jpg",
+              caption: "Promo video I filmed and edited (60 s)"
+            },
+            {
+              type: "image",
+              src: "media/haniny/ui-screens-mockup.jpg",
+              caption: "Three of the screens I designed"
+            },
+            {
+              type: "image",
+              src: "media/haniny/stage.jpg",
+              caption: "Our team on the JE INSAT Hackathon stage"
+            },
+            {
+              type: "image",
+              src: "media/haniny/app-in-car-dashboard.jpg",
+              caption: "The app running in the car"
+            },
             { type: "image", src: "media/haniny/drowsiness-warning.jpg", caption: "Drowsiness warning" },
             { type: "image", src: "media/haniny/driving-history.jpg", caption: "Driving history and score" },
             { type: "image", src: "media/haniny/app-icon-3d.jpg", caption: "App icon" }
           ],
           links: [
-            { label: "Dashboard code (GitHub)", url: "https://github.com/hajhmidayassine-cmd/haniny-dashboard" }
+            {
+              label: "Dashboard code (GitHub)",
+              url: "https://github.com/hajhmidayassine-cmd/haniny-dashboard"
+            }
           ]
         },
         {
@@ -210,8 +358,7 @@ window.PORTFOLIO = {
           context: "GenAIxRobotics Challenge, National Robotics Weekend (IEEE)",
           badge: "1st place · 1,000 DT",
           cover: "media/nrw-robot/robot-build.jpg",
-          summary:
-            "A robot that takes spoken commands, interprets them with generative AI and turns them into movements.",
+          summary: "A robot that takes spoken commands, interprets them with generative AI and turns them into movements.",
           role: "Team project with my brother Oussema and Aziz Bounhas. I did the mechanical build and the wiring, and wrote all the code with Oussema.",
           facts: [
             ["Result", "1st place, 1,000 DT technical-challenge prize"],
@@ -222,16 +369,43 @@ window.PORTFOLIO = {
             "The challenge was to control a real robot by voice. Spoken commands go through a generative AI model, which turns them into actions the robot carries out live. Our team won the technical challenge."
           ],
           media: [
-            { type: "image", src: "media/nrw-robot/first-place-podium.jpg", caption: "On stage with the team and the 1,000 DT first-place cheque" },
-            { type: "video", src: "media/nrw-robot/robot-run.mp4", vertical: true, poster: "media/nrw-robot/robot-run-poster.jpg", caption: "The robot during the live run on the challenge field" },
-            { type: "video", src: "media/nrw-robot/robot-run-2.mp4", vertical: true, poster: "media/nrw-robot/robot-run-2-poster.jpg", caption: "The robot on the field, then the team at the laptop" },
-            { type: "video", src: "media/nrw-robot/first-place-announcement.mp4", vertical: true, poster: "media/nrw-robot/first-place-announcement-poster.jpg", caption: "First-place announcement on stage" },
-            { type: "image", src: "media/nrw-robot/robot-build.jpg", caption: "The robot base during the build" },
+            {
+              type: "image",
+              src: "media/nrw-robot/first-place-podium.jpg",
+              caption: "On stage with the team and the 1,000 DT first-place cheque"
+            },
+            {
+              type: "video",
+              src: "media/nrw-robot/robot-run.mp4",
+              vertical: true,
+              poster: "media/nrw-robot/robot-run-poster.jpg",
+              caption: "The robot during the live run on the challenge field"
+            },
+            {
+              type: "video",
+              src: "media/nrw-robot/robot-run-2.mp4",
+              vertical: true,
+              poster: "media/nrw-robot/robot-run-2-poster.jpg",
+              caption: "The robot on the field, then the team at the laptop"
+            },
+            {
+              type: "video",
+              src: "media/nrw-robot/first-place-announcement.mp4",
+              vertical: true,
+              poster: "media/nrw-robot/first-place-announcement-poster.jpg",
+              caption: "First-place announcement on stage"
+            },
+            {
+              type: "image",
+              src: "media/nrw-robot/robot-build.jpg",
+              caption: "The robot base during the build"
+            },
             { type: "image", src: "media/nrw-robot/poster.jpg", caption: "Challenge announcement" }
           ],
           links: [
             { label: "Robot code (GitHub)", url: "https://github.com/yassinehajhamida/nrw-voice-robot" }
-          ]
+          ],
+          proofs: []
         },
         {
           id: "flood",
@@ -240,14 +414,9 @@ window.PORTFOLIO = {
           date: "2025",
           context: "Individual project",
           cover: "media/flood/screen-1.jpg",
-          summary:
-            "A live dashboard that scores flood risk for each of Tunisia's 24 governorates from current weather data.",
+          summary: "A live dashboard that scores flood risk for each of Tunisia's 24 governorates from current weather data.",
           role: "My own project, built after the 2025 floods in Tunisia to warn people about the risk in their region.",
-          facts: [
-            ["Coverage", "24 governorates"],
-            ["Stack", "React, live weather data"],
-            ["Status", "Deployed"]
-          ],
+          facts: [["Coverage", "24 governorates"], ["Stack", "React, live weather data"], ["Status", "Deployed"]],
           body: [
             "It pulls live weather (rainfall over 1 to 48 hours, intensity, soil saturation) and combines it with each region's vulnerability into a flood-risk score. It also shows maintenance status (GMAO) and each region's flood history, from the 2003 Medjerda flood to recent storms."
           ],
@@ -257,7 +426,9 @@ window.PORTFOLIO = {
             { type: "image", src: "media/flood/screen-3.jpg", caption: "Rainfall and saturation inputs" },
             { type: "image", src: "media/flood/overview.jpg", caption: "Overview of the governorates" }
           ],
-          links: [{ label: "Open the live dashboard", url: "https://haninygmao.vercel.app/" }]
+          links: [
+            { label: "Open the live dashboard", url: "https://haninygmao.vercel.app/" }
+          ]
         },
         {
           id: "dhawily-website",
@@ -265,9 +436,8 @@ window.PORTFOLIO = {
           kind: "Web app · Next.js",
           date: "",
           context: "Built with Aziz Bounhas for Dhawily",
-          cover: "media/dhawily-website/configurator.jpg",
-          summary:
-            "The website of my neon sign business: customers design their sign, see the price live, and the site produces the CNC file used in production.",
+          cover: "media/dhawily-website/phone.jpg",
+          summary: "The website of my neon sign business: customers design their sign, see the price live, and the site produces the CNC file used in production.",
           role: "I co-developed the site with Aziz Bounhas and designed the launch campaign.",
           facts: [
             ["Stack", "Next.js, SVG generation"],
@@ -279,16 +449,15 @@ window.PORTFOLIO = {
             "The site also generates the CNC file used to make the sign, so there is no manual quoting or file preparation. It works on mobile."
           ],
           media: [
-            { type: "image", src: "media/dhawily-website/configurator.jpg", caption: "Configurator, step 2: colour and font, with live price" },
             { type: "image", src: "media/dhawily-website/home.jpg", caption: "Home page" },
             { type: "image", src: "media/dhawily-website/mobile-hand.jpg", caption: "Mobile version" },
-            { type: "image", src: "media/dhawily-website/launch-post.jpg", caption: "Launch post I designed" },
-            { type: "image", src: "media/dhawily-website/mockup.jpg", caption: "Site on laptop and phone" }
+            { type: "image", src: "media/dhawily-website/launch-post.jpg", caption: "Launch post I designed" }
           ],
           links: [
             { label: "Visit dhawily.tn", url: "https://dhawily.tn" },
             { label: "Code (Aziz's GitHub)", url: "https://github.com/BounhasAziz/Dhawily" }
-          ]
+          ],
+          proofs: []
         },
         {
           id: "wassalni",
@@ -299,18 +468,24 @@ window.PORTFOLIO = {
           cover: "media/wassalni/logo.jpg",
           summary: "Real-time bus tracking for Tunis: GPS modules on the vehicles, and an app that gives the best route and stops.",
           role: "I designed the logo and worked on the prototype.",
-          facts: [
-            ["Stack", "FlutterFlow, Flutter, GPS modules, maps"],
-            ["Status", "Prototype"]
-          ],
+          facts: [["Stack", "FlutterFlow, Flutter, GPS modules, maps"], ["Status", "Prototype"]],
           body: [
             "GPS modules installed on the vehicles send their position. The app combines the live positions with station data and maps to suggest the best route and stops."
           ],
           media: [
             { type: "image", src: "media/wassalni/logo.jpg", caption: "Logo, Latin and Arabic" },
-            { type: "video", src: "wassalni video.mp4", poster: "media/wassalni/logo-animation-poster.jpg", caption: "Logo animation" },
+            {
+              type: "video",
+              src: "wassalni video.mp4",
+              poster: "media/wassalni/logo-animation-poster.jpg",
+              caption: "Logo animation"
+            },
             { type: "image", src: "media/wassalni/app-icon.jpg", caption: "App icon on a home screen" }
-          ]
+          ],
+          links: [
+            { label: "Mobile app code (GitHub)", url: "https://github.com/yassinehajhamida/wassalni" }
+          ],
+          proofs: []
         },
         {
           id: "winou",
@@ -321,10 +496,7 @@ window.PORTFOLIO = {
           cover: "media/winou/app-store.jpg",
           summary: "A mobile marketplace to find, book and pay for service providers in Tunisia, from home repairs to tutoring.",
           role: "Built with Aziz Bounhas. I made the logo, the icon and the mockups.",
-          facts: [
-            ["Stack", "FlutterFlow, Flutter"],
-            ["Outcome", "Did not take off"]
-          ],
+          facts: [["Stack", "FlutterFlow, Flutter"], ["Outcome", "Did not take off"]],
           body: [
             "The app did not find its market. It taught me a lot about building an app end to end, checking a market before building, and deciding when to stop."
           ],
@@ -333,7 +505,9 @@ window.PORTFOLIO = {
             { type: "image", src: "media/winou/billboard.jpg", caption: "Billboard mockup" },
             { type: "image", src: "media/winou/logo.jpg", caption: "Logo" },
             { type: "image", src: "media/winou/icon.jpg", caption: "App icon" }
-          ]
+          ],
+          links: [],
+          proofs: []
         },
         {
           id: "robotic-arm",
@@ -344,21 +518,32 @@ window.PORTFOLIO = {
           cover: "media/robotic-arm/tv-wide.jpg",
           summary: "A servo-driven robotic arm with a simple control interface, my first real build. It was featured on Tunisian national TV.",
           role: "The idea at the time was to develop it into an automatic cooker.",
-          facts: [
-            ["Board", "Arduino Uno"],
-            ["Actuators", "Servo motors"]
-          ],
+          facts: [["Board", "Arduino Uno"], ["Actuators", "Servo motors"]],
           body: [],
           media: [
-            { type: "image", src: "media/robotic-arm/tv-wide.jpg", caption: "Presenting the arm on national TV" },
+            {
+              type: "image",
+              src: "media/robotic-arm/tv-wide.jpg",
+              caption: "Presenting the arm on national TV"
+            },
             { type: "image", src: "media/robotic-arm/tv-close.jpg", caption: "On set" }
           ],
-          links: [{ label: "Watch the TV episode (from 40:00)", url: "https://www.youtube.com/watch?v=_rV9yjFacZ4&t=2400s" }],
-          proofs: [{ label: "Robot ARM training certificate, FabLab Jeunes Science, March 2018", file: "docs/certificates/jeunes-science-fablab.pdf", image: "media/certificates/jeunes-science-fablab-3.jpg" }]
+          links: [
+            {
+              label: "Watch the TV episode (from 40:00)",
+              url: "https://www.youtube.com/watch?v=_rV9yjFacZ4&t=2400s"
+            }
+          ],
+          proofs: [
+            {
+              label: "Robot ARM training certificate, FabLab Jeunes Science, March 2018",
+              file: "docs/certificates/jeunes-science-fablab.pdf",
+              image: "media/certificates/jeunes-science-fablab-3.jpg"
+            }
+          ]
         }
       ]
     },
-
     {
       id: "experience",
       title: "Experience",
@@ -374,8 +559,7 @@ window.PORTFOLIO = {
           date: "29 June – 29 July 2026",
           context: "Tunis",
           cover: "media/certificates/simop-internship-1.jpg",
-          summary:
-            "A one-month internship at an ISO 9001 certified IT maintenance centre, working on a research study for an agricultural robot.",
+          summary: "A one-month internship at an ISO 9001 certified IT maintenance centre, working on a research study for an agricultural robot.",
           role: "Intern in the technical department.",
           facts: [
             ["Subject", "Agricultural robot, weeding tools"],
@@ -386,7 +570,14 @@ window.PORTFOLIO = {
             "The study was outside the company's usual IT maintenance work. I started the structuring and 3D modelling of the robot's weeding tools in Fusion 360, and handed in a written report with the 3D models at the end of the internship."
           ],
           media: [],
-          proofs: [{ label: "Internship certificate", file: "docs/certificates/simop-internship.pdf", image: "media/certificates/simop-internship-1.jpg" }]
+          proofs: [
+            {
+              label: "Internship certificate",
+              file: "docs/certificates/simop-internship.pdf",
+              image: "media/certificates/simop-internship-1.jpg"
+            }
+          ],
+          links: []
         },
         {
           id: "dhawily",
@@ -395,8 +586,7 @@ window.PORTFOLIO = {
           date: "November 2024 – now",
           context: "Small business, Tunis",
           cover: "media/dhawily/neon-logo-held.jpg",
-          summary:
-            "A small business that makes custom LED neon signs. I run it with one partner, Aziz Bounhas.",
+          summary: "A small business that makes custom LED neon signs. I run it with one partner, Aziz Bounhas.",
           role: "Founder. I make the signs and handle all the design and media.",
           facts: [
             ["Production", "CNC cutting and engraving of acrylic, LED Neon Flex"],
@@ -409,17 +599,26 @@ window.PORTFOLIO = {
             "With Aziz I built dhawily.tn, where customers design their sign and the site generates the CNC file. I'm now working on a pipeline that turns a text prompt or an image into a CNC path that respects the Neon Flex limits (bend radius, segment continuity, channel width). It is not finished yet."
           ],
           media: [
-            { type: "image", src: "media/dhawily/neon-logo-held.jpg", caption: "The Dhawily logo as a neon sign" },
-            { type: "image", src: "media/dhawily/client-tunisie-telecom.jpg", caption: "Sign for Tunisie Telecom" },
+            {
+              type: "image",
+              src: "media/dhawily/neon-logo-held.jpg",
+              caption: "The Dhawily logo as a neon sign"
+            },
+            {
+              type: "image",
+              src: "media/dhawily/client-tunisie-telecom.jpg",
+              caption: "Sign for Tunisie Telecom"
+            },
             { type: "image", src: "media/dhawily/client-enactus.jpg", caption: "Sign for Enactus ISGT" },
             { type: "image", src: "media/dhawily/client-stay-ondeen.jpg", caption: "Sign for Stay Ondeen" },
             { type: "image", src: "media/dhawily/neon-room.jpg", caption: "Product photo" },
-            { type: "image", src: "media/dhawily/hoodie.jpg", caption: "Hoodie I designed, about 100 sold" }
+            { type: "image", src: "media/dhawily/hoodie.jpg", caption: "Hoodie I designed" }
           ],
           links: [
             { label: "dhawily.tn", url: "https://dhawily.tn" },
             { label: "Instagram", url: "https://www.instagram.com/dhawily.tunisie/" }
-          ]
+          ],
+          proofs: []
         },
         {
           id: "interact",
@@ -433,7 +632,14 @@ window.PORTFOLIO = {
           facts: [],
           body: [],
           media: [],
-          proofs: [{ label: "Membership certificate", file: "docs/certificates/interact-big-south.pdf", image: "media/certificates/interact-big-south-1.jpg" }]
+          proofs: [
+            {
+              label: "Membership certificate",
+              file: "docs/certificates/interact-big-south.pdf",
+              image: "media/certificates/interact-big-south-1.jpg"
+            }
+          ],
+          links: []
         },
         {
           id: "aerobotix",
@@ -449,7 +655,6 @@ window.PORTFOLIO = {
         }
       ]
     },
-
     {
       id: "studies",
       title: "Studies",
@@ -464,8 +669,7 @@ window.PORTFOLIO = {
           kind: "Engineering degree",
           date: "2023 – 2028 (expected)",
           context: "Tunis",
-          summary:
-            "National Institute of Applied Sciences and Technology. I'm in IMI 4, the second year of the engineering cycle, in 2026–2027.",
+          summary: "National Institute of Applied Sciences and Technology. I'm in IMI 4, the second year of the engineering cycle, in 2026–2027.",
           role: "",
           facts: [
             ["Preparatory cycle", "Mathematics, physics, computer science (2023 – 2025)"],
@@ -474,7 +678,9 @@ window.PORTFOLIO = {
           ],
           body: [],
           media: [],
-          links: [{ label: "See the PPP project", url: "#/projects/air-quality" }]
+          links: [
+            { label: "See the PPP project", url: "#/projects/air-quality" }
+          ]
         },
         {
           id: "bac",
@@ -484,10 +690,7 @@ window.PORTFOLIO = {
           context: "Lycée Pilote de l'Ariana",
           summary: "Average of 17.93/20, ranked 72nd nationally.",
           role: "",
-          facts: [
-            ["Average", "17.93 / 20"],
-            ["Rank", "72nd nationally"]
-          ],
+          facts: [["Average", "17.93 / 20"], ["Rank", "72nd nationally"]],
           body: [],
           media: []
         },
@@ -498,8 +701,7 @@ window.PORTFOLIO = {
           date: "2015 – 2018",
           context: "Association Jeunes Science de Tunisie",
           cover: "media/certificates/jeunes-science-fablab-2.jpg",
-          summary:
-            "Where I started: an electronics course in 2016 (breadboards, schematics, soldering) and a 3-day Robot ARM course in 2018 (Arduino Uno, building an arm).",
+          summary: "Where I started: an electronics course in 2016 (breadboards, schematics, soldering) and a 3-day Robot ARM course in 2018 (Arduino Uno, building an arm).",
           role: "",
           facts: [
             ["Dec 2015", "Scientific days, Club Jeunes Science Banlieue Nord"],
@@ -508,7 +710,13 @@ window.PORTFOLIO = {
           ],
           body: [],
           media: [],
-          proofs: [{ label: "Three certificates (2015, 2016, 2018)", file: "docs/certificates/jeunes-science-fablab.pdf", image: "media/certificates/jeunes-science-fablab-2.jpg" }]
+          proofs: [
+            {
+              label: "Three certificates (2015, 2016, 2018)",
+              file: "docs/certificates/jeunes-science-fablab.pdf",
+              image: "media/certificates/jeunes-science-fablab-2.jpg"
+            }
+          ]
         },
         {
           id: "languages",
@@ -524,7 +732,6 @@ window.PORTFOLIO = {
         }
       ]
     },
-
     {
       id: "awards",
       title: "Awards & certificates",
@@ -544,10 +751,22 @@ window.PORTFOLIO = {
           facts: [],
           body: [],
           media: [
-            { type: "image", src: "media/nrw-robot/first-place-podium.jpg", caption: "On stage with the team and the 1,000 DT first-place cheque" },
-            { type: "video", src: "media/nrw-robot/first-place-announcement.mp4", vertical: true, poster: "media/nrw-robot/first-place-announcement-poster.jpg", caption: "First-place announcement on stage" }
+            {
+              type: "image",
+              src: "media/nrw-robot/first-place-podium.jpg",
+              caption: "On stage with the team and the 1,000 DT first-place cheque"
+            },
+            {
+              type: "video",
+              src: "media/nrw-robot/first-place-announcement.mp4",
+              vertical: true,
+              poster: "media/nrw-robot/first-place-announcement-poster.jpg",
+              caption: "First-place announcement on stage"
+            }
           ],
-          links: [{ label: "See the robot", url: "#/projects/nrw-robot" }]
+          links: [
+            { label: "See the robot", url: "#/projects/nrw-robot" }
+          ]
         },
         {
           id: "je-insat",
@@ -560,8 +779,12 @@ window.PORTFOLIO = {
           role: "UI/UX, OBD-II connection, promo video, pitch.",
           facts: [],
           body: [],
-          media: [{ type: "image", src: "media/haniny/stage.jpg", caption: "On stage" }],
-          links: [{ label: "See Haniny", url: "#/projects/haniny" }]
+          media: [
+            { type: "image", src: "media/haniny/stage.jpg", caption: "On stage" }
+          ],
+          links: [
+            { label: "See Haniny", url: "#/projects/haniny" }
+          ]
         },
         {
           id: "impress",
@@ -588,7 +811,13 @@ window.PORTFOLIO = {
           facts: [],
           body: [],
           media: [],
-          proofs: [{ label: "Certificate of participation", file: "docs/certificates/tunirobots-2018.pdf", image: "media/certificates/tunirobots-2018-1.jpg" }]
+          proofs: [
+            {
+              label: "Certificate of participation",
+              file: "docs/certificates/tunirobots-2018.pdf",
+              image: "media/certificates/tunirobots-2018-1.jpg"
+            }
+          ]
         },
         {
           id: "ljbw",
@@ -602,7 +831,13 @@ window.PORTFOLIO = {
           facts: [],
           body: [],
           media: [],
-          proofs: [{ label: "Certificates of participation (English and Arabic)", file: "docs/certificates/ljbw-dresden-2017.pdf", image: "media/certificates/ljbw-dresden-2017-1.jpg" }]
+          proofs: [
+            {
+              label: "Certificates of participation (English and Arabic)",
+              file: "docs/certificates/ljbw-dresden-2017.pdf",
+              image: "media/certificates/ljbw-dresden-2017-1.jpg"
+            }
+          ]
         },
         {
           id: "tv",
@@ -633,11 +868,16 @@ window.PORTFOLIO = {
           facts: [],
           body: [],
           media: [],
-          proofs: [{ label: "Three certificates", file: "docs/certificates/jeunes-science-fablab.pdf", image: "media/certificates/jeunes-science-fablab-3.jpg" }]
+          proofs: [
+            {
+              label: "Three certificates",
+              file: "docs/certificates/jeunes-science-fablab.pdf",
+              image: "media/certificates/jeunes-science-fablab-3.jpg"
+            }
+          ]
         }
       ]
     },
-
     {
       id: "design",
       title: "Design & visuals",
@@ -662,7 +902,9 @@ window.PORTFOLIO = {
             { type: "image", src: "media/dhawily/hoodie.jpg", caption: "Hoodie" },
             { type: "image", src: "media/dhawily-website/launch-post.jpg", caption: "Website launch post" },
             { type: "image", src: "media/dhawily/neon-room.jpg", caption: "Product photo" }
-          ]
+          ],
+          links: [],
+          proofs: []
         },
         {
           id: "haniny-ui",
@@ -679,10 +921,17 @@ window.PORTFOLIO = {
             { type: "image", src: "media/haniny/ui-screens-mockup.jpg", caption: "App screens" },
             { type: "image", src: "media/haniny/logo.jpg", caption: "Logo, Latin and Arabic" },
             { type: "image", src: "media/haniny/app-icon-homescreen.jpg", caption: "Icon on a home screen" },
-            { type: "video", src: "media/haniny/promo.mp4", poster: "media/haniny/promo-title.jpg", caption: "Promo video" },
+            {
+              type: "video",
+              src: "media/haniny/promo.mp4",
+              poster: "media/haniny/promo-title.jpg",
+              caption: "Promo video"
+            },
             { type: "image", src: "media/haniny/promo-title.jpg", caption: "Title frame" }
           ],
-          links: [{ label: "See the project", url: "#/projects/haniny" }]
+          links: [
+            { label: "See the project", url: "#/projects/haniny" }
+          ]
         },
         {
           id: "wassalni-logo",
@@ -697,7 +946,12 @@ window.PORTFOLIO = {
           body: [],
           media: [
             { type: "image", src: "media/wassalni/logo.jpg", caption: "Logo" },
-            { type: "video", src: "wassalni video.mp4", poster: "media/wassalni/logo-animation-poster.jpg", caption: "Logo animation" }
+            {
+              type: "video",
+              src: "wassalni video.mp4",
+              poster: "media/wassalni/logo-animation-poster.jpg",
+              caption: "Logo animation"
+            }
           ]
         },
         {
@@ -736,11 +990,12 @@ window.PORTFOLIO = {
             "Each camp brings doctors from around the world to Tunisia for a one-month internship in hospitals. After that, they tour the country to get to know Tunisia.",
             "I worked with AssociaMed Tunis for two months on the media for these camps: I filmed the internships and the tour and published the videos on the association's page."
           ],
-          media: []
+          media: [],
+          links: [],
+          proofs: []
         }
       ]
     },
-
     {
       id: "sports",
       title: "Sports",
@@ -768,14 +1023,37 @@ window.PORTFOLIO = {
           ],
           body: [],
           media: [
-            { type: "image", src: "media/certificates/kickboxing-5.jpg", caption: "Federal blue belt diploma, 2019" },
+            {
+              type: "image",
+              src: "media/certificates/kickboxing-5.jpg",
+              caption: "Federal blue belt diploma, 2019"
+            },
             { type: "image", src: "media/certificates/kickboxing-4.jpg", caption: "Blue belt diploma, 2018" },
             { type: "image", src: "media/certificates/kickboxing-3.jpg", caption: "Green belt diploma, 2016" },
-            { type: "image", src: "media/certificates/kickboxing-2.jpg", caption: "Orange belt diploma, 2016" },
-            { type: "image", src: "media/certificates/kickboxing-1.jpg", caption: "Yellow belt diploma, 2015" },
-            { type: "image", src: "media/certificates/kickboxing-6.jpg", caption: "K-1 attestation, WMKF Italia, 2016" }
+            {
+              type: "image",
+              src: "media/certificates/kickboxing-2.jpg",
+              caption: "Orange belt diploma, 2016"
+            },
+            {
+              type: "image",
+              src: "media/certificates/kickboxing-1.jpg",
+              caption: "Yellow belt diploma, 2015"
+            },
+            {
+              type: "image",
+              src: "media/certificates/kickboxing-6.jpg",
+              caption: "K-1 attestation, WMKF Italia, 2016"
+            }
           ],
-          proofs: [{ label: "Belt diplomas and K-1 attestation", file: "docs/certificates/kickboxing-kram-team.pdf", image: "media/certificates/kickboxing-5.jpg" }]
+          proofs: [
+            {
+              label: "Belt diplomas and K-1 attestation",
+              file: "docs/certificates/kickboxing-kram-team.pdf",
+              image: "media/certificates/kickboxing-5.jpg"
+            }
+          ],
+          links: []
         },
         {
           id: "karate",
@@ -793,11 +1071,29 @@ window.PORTFOLIO = {
           ],
           body: [],
           media: [
-            { type: "image", src: "media/certificates/karate-as-lac-1.jpg", caption: "Yellow belt diploma, 2010" },
-            { type: "image", src: "media/certificates/karate-as-lac-2.jpg", caption: "Orange belt diploma, 2010" },
-            { type: "image", src: "media/certificates/karate-as-lac-3.jpg", caption: "Participation certificate, 2014" }
+            {
+              type: "image",
+              src: "media/certificates/karate-as-lac-1.jpg",
+              caption: "Yellow belt diploma, 2010"
+            },
+            {
+              type: "image",
+              src: "media/certificates/karate-as-lac-2.jpg",
+              caption: "Orange belt diploma, 2010"
+            },
+            {
+              type: "image",
+              src: "media/certificates/karate-as-lac-3.jpg",
+              caption: "Participation certificate, 2014"
+            }
           ],
-          proofs: [{ label: "Belt diplomas and tournament certificate", file: "docs/certificates/karate-as-lac.pdf", image: "media/certificates/karate-as-lac-1.jpg" }]
+          proofs: [
+            {
+              label: "Belt diplomas and tournament certificate",
+              file: "docs/certificates/karate-as-lac.pdf",
+              image: "media/certificates/karate-as-lac-1.jpg"
+            }
+          ]
         }
       ]
     }
