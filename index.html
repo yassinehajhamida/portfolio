@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
@@ -7,10 +7,21 @@
 <meta name="description" content="Yassine Haj Hamida, engineering student in Industrial Instrumentation and Maintenance at INSAT, Tunis. Projects, experience, studies, design work and certificates. English, français, العربية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;450;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>/* intro loader: once per visit, never in the editor preview or with reduced motion */
+(function(){var d=document.documentElement,seen=null;try{seen=sessionStorage.getItem("yh-intro")}catch(e){}
+d.className+=" js"+(window.parent!==window||seen||matchMedia("(prefers-reduced-motion: reduce)").matches?" no-intro":"");})();</script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <div class="ld-top"><span><b>Portfolio</b> &copy;<span id="ldYear"></span></span><span id="ldPlace"></span></div>
+    <div class="ld-count" id="ldCount">000</div>
+    <div class="ld-bottom"><div class="ld-bar"><i id="ldBar"></i></div><div class="ld-name" id="ldName">Yassine Haj Hamida</div></div>
+  </div>
+</div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
 <div class="bg-fx" aria-hidden="true"><div class="grid"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
 
 <header class="nav" id="nav">
@@ -49,6 +60,7 @@
     </div>
     <p id="footNote"></p>
   </div>
+  <div class="container foot-mark-wrap" aria-hidden="true"><div class="foot-mark" id="footMark"></div></div>
 </footer>
 
 <script src="content/content.js"></script>

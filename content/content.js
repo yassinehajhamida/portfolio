@@ -473,13 +473,13 @@ window.PORTFOLIO = {
             "GPS modules installed on the vehicles send their position. The app combines the live positions with station data and maps to suggest the best route and stops."
           ],
           media: [
-            { type: "image", src: "media/wassalni/logo.jpg", caption: "Logo, Latin and Arabic" },
             {
               type: "video",
               src: "wassalni video.mp4",
               poster: "media/wassalni/logo-animation-poster.jpg",
               caption: "Logo animation"
             },
+            { type: "image", src: "media/wassalni/00-tous-les-ecrans.png", caption: "App Frames" },
             { type: "image", src: "media/wassalni/app-icon.jpg", caption: "App icon on a home screen" }
           ],
           links: [

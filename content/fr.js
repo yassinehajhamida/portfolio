@@ -381,7 +381,7 @@ window.PORTFOLIO_I18N.fr = {
       body: [
         "Les modules GPS installés sur les véhicules envoient leur position. L'application combine ces positions avec les données des stations et les cartes pour proposer le meilleur trajet et les arrêts."
       ],
-      captions: ["Logo, latin et arabe", "Animation du logo", "Icône de l'application sur un écran d'accueil"],
+      captions: ["Animation du logo", "", "Icône de l'application sur un écran d'accueil"],
       links: ["Mobile app code (GitHub)"]
     },
     winou: {
