@@ -102,7 +102,7 @@ window.PORTFOLIO = {
           h: "Youth science exchange in Germany",
           p: "At 13, a week in Weißwasser, Germany, with the second German-Tunisian youth science exchange (LJBW Dresden).",
           word: "Germany",
-          img: "media/certificates/ljbw-dresden-2017-1.jpg",
+          img: "media/journey/509360412-3248875098608550-1656829877223269357-n.jpg",
           link: "#/awards/ljbw"
         },
         {
@@ -119,7 +119,8 @@ window.PORTFOLIO = {
           p: "Baccalaureate in Technology with highest honours (17.93/20, 72nd nationally), then INSAT's preparatory cycle.",
           word: "Bac",
           icon: "cap",
-          link: "#/studies/bac"
+          link: "#/studies/bac",
+          img: "media/journey/957928182-1164986603071082-2289435250109915309-n.jpg"
         },
         {
           tag: "2023 – 2024",
@@ -606,8 +607,8 @@ window.PORTFOLIO = {
             },
             {
               type: "image",
-              src: "media/dhawily/client-tunisie-telecom.jpg",
-              caption: "Sign for Tunisie Telecom"
+              src: "media/dhawily/957928182-1164986603071082-2289435250109915309-n.jpg",
+              caption: "Dhawily stand"
             },
             { type: "image", src: "media/dhawily/client-enactus.jpg", caption: "Sign for Enactus ISGT" },
             { type: "image", src: "media/dhawily/client-stay-ondeen.jpg", caption: "Sign for Stay Ondeen" },
@@ -651,7 +652,9 @@ window.PORTFOLIO = {
           role: "Member.",
           facts: [],
           body: [],
-          media: []
+          media: [],
+          links: [],
+          proofs: []
         }
       ]
     },
