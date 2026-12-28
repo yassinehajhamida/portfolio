@@ -234,15 +234,7 @@
     app.querySelectorAll(".hstat .n > span, .ach .big").forEach(prepCount);
     roll(app);
     heroEl = app.querySelector(".hero");
-    // folder pages: project cards stack on top of each other while scrolling
-    var grid = app.querySelector(".work-grid");
-    stackCards = null;
-    if (grid && !reduceMotion.matches) {
-      grid.classList.add("stack");
-      stackCards = grid.querySelectorAll(".work-card");
-      stackGap = parseFloat(getComputedStyle(grid).rowGap) || 0;
-      stackTop = stackCards[0] ? parseFloat(getComputedStyle(stackCards[0]).top) || 0 : 0;
-    }
+    stackCards = null; // folder pages keep the grid of cards (the stacking effect made the photos too big)
     // images that drift a little faster than the page (reference: speed 110 %)
     pxEls = reduceMotion.matches ? [] : app.querySelectorAll(".work-card > img, .tl-photo img");
     var track = app.querySelector(".marquee-track");
@@ -277,10 +269,18 @@
     // 2. write
     if (heroEl) heroEl.style.setProperty("--p", Math.min(1, sy / heroH).toFixed(3));
     for (i = 0; i < stackQ.length; i++) {
-      stackCards[i].style.setProperty("--s", (1 - stackQ[i] * 0.5).toFixed(4));
-      stackCards[i].style.setProperty("--fade", stackQ[i].toFixed(3));
+      var q3 = stackQ[i].toFixed(3);
+      if (stackCards[i]._q !== q3) {
+        stackCards[i]._q = q3;
+        stackCards[i].style.setProperty("--s", (1 - stackQ[i] * 0.5).toFixed(3));
+        stackCards[i].style.setProperty("--fade", q3);
+      }
     }
-    for (i = 0; i < pxVals.length; i++) if (pxVals[i] !== null) pxEls[i].style.setProperty("--pr", pxVals[i].toFixed(4));
+    for (i = 0; i < pxVals.length; i++) {
+      if (pxVals[i] === null) continue;
+      var v3 = pxVals[i].toFixed(3);
+      if (pxEls[i]._v !== v3) { pxEls[i]._v = v3; pxEls[i].style.setProperty("--pr", v3); }
+    }
   }
   // the marquee speeds up while the page scrolls, then eases back
   var mqRate = 1, mqY = window.scrollY, mqT = performance.now(), mqRaf = 0;
@@ -433,7 +433,7 @@
     var keep = i === 0 || i === n - 1;
     var h = '<a class="card" style="' + style + '" href="#/' + esc(f.id) + '" aria-label="' + esc(P.ui.open + " " + f.title + ", " + countLabel(f.items.length)) + '">';
     h += '<span class="c-bubble' + (keep ? " keep" : "") + (i === n - 1 ? " alt" : "") + '" aria-hidden="true"><bdi>' + esc(f.title) + "</bdi></span>";
-    h += '<span class="c-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="c-fallback">' + icon(f.icon || "chip", 40) + "</span>") + "</span>";
+    h += '<span class="c-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '<span class="c-fallback">' + icon(f.icon || "chip", 40) + "</span>") + "</span>";
     h += '<span class="c-label"><span class="c-ic">' + icon(f.icon || "chip", 14) + '</span><bdi class="c-title">' + esc(f.title) + '</bdi><bdi class="c-n">' + esc(String(f.items.length)) + "</bdi></span>";
     h += "</a>";
     return h;
@@ -442,7 +442,7 @@
   function sideCard(f) {
     var img = f.cover || previews(f)[0];
     var h = '<a class="side-card t' + (f.tier || 2) + '" href="#/' + esc(f.id) + '" aria-label="' + esc(P.ui.open + " " + f.title + ", " + countLabel(f.items.length)) + '">';
-    h += '<span class="s-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : icon(f.icon || "chip", 22)) + "</span>";
+    h += '<span class="s-img">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : icon(f.icon || "chip", 22)) + "</span>";
     h += '<span class="s-txt"><bdi class="s-title">' + esc(f.title) + '</bdi><span class="s-note">' + esc(f.note || "") + " · " + esc(countLabel(f.items.length)) + "</span></span>";
     h += '<span class="s-go">' + icon("arrow", 15) + "</span></a>";
     return h;
@@ -487,7 +487,7 @@
     // journey: round photos joined by a winding line that draws itself as you scroll
     var baseSteps = (BASE.home && BASE.home.journey && BASE.home.journey.steps) || [];
     h += '<section id="journey"><div class="container"><div class="reveal center"><span class="eyebrow">' + esc(H.journey.eyebrow) + '</span><h2 class="s-title">' + esc(H.journey.title) + '</h2><p class="s-lead">' + esc(H.journey.lead) + "</p></div>";
-    h += '<div class="tl" id="tl"><svg class="tl-path" aria-hidden="true"><path class="tl-track"/><path class="tl-draw"/></svg>';
+    h += '<div class="tl" id="tl"><svg class="tl-path" aria-hidden="true"><path class="tl-track"/></svg><svg class="tl-path tl-path-draw" aria-hidden="true"><path class="tl-draw"/></svg>';
     H.journey.steps.forEach(function (s, i) {
       var b = baseSteps[i] || {};
       var img = b.img || s.img, ic = b.icon || s.icon;
@@ -495,7 +495,7 @@
       var tag = link ? "a" : "div";
       h += "<" + tag + ' class="tl-step ' + (i % 2 ? "r" : "l") + (s.now ? " now" : "") + '"' + (link ? ' href="' + esc(link) + '"' + ext(link) : "") + ">";
       h += '<div class="tl-media"><span class="tl-deco d' + (i % 2) + '" aria-hidden="true"></span>';
-      h += '<span class="tl-photo">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="tl-ic">' + icon(ic || "chip", 56) + "</span>") + "</span>";
+      h += '<span class="tl-photo">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '<span class="tl-ic">' + icon(ic || "chip", 56) + "</span>") + "</span>";
       if (s.word) h += wordRing(s.word, i);
       h += "</div>";
       h += '<div class="tl-text"><div class="tl-year"><bdi>' + esc(s.tag) + "</bdi></div><h4>" + esc(s.h) + "</h4><p>" + esc(s.p) + "</p>";
@@ -535,7 +535,7 @@
     f.items.forEach(function (it) {
       var img = coverOf(it);
       h += '<a class="work-card reveal" href="#/' + esc(f.id) + "/" + esc(it.id) + '">';
-      h += img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="wc-fallback">' + icon(f.icon || "chip", 40) + "</span>";
+      h += img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '<span class="wc-fallback">' + icon(f.icon || "chip", 40) + "</span>";
       if (it.badge) h += '<span class="wc-badge">' + esc(it.badge) + "</span>";
       h += '<span class="wc-overlay">';
       if (it.kind) h += '<span class="wc-kind">' + esc(it.kind) + "</span>";
@@ -591,7 +591,7 @@
           h += '<figure class="video' + (reel ? " vertical" : "") + '"><video controls playsinline preload="none"' + (m.poster ? ' poster="' + esc(m.poster) + '"' : "") + '><source src="' + esc(m.src) + '" type="video/mp4"></video>';
         } else {
           var i = lightboxList.push(m) - 1;
-          h += '<figure><img src="' + esc(m.src) + '" alt="' + esc(m.caption || it.title) + '" loading="lazy" data-lb="' + i + '">';
+          h += '<figure><img src="' + esc(m.src) + '" alt="' + esc(m.caption || it.title) + '" loading="lazy" decoding="async" data-lb="' + i + '">';
         }
         h += (m.caption ? "<figcaption>" + esc(m.caption) + "</figcaption>" : "") + "</figure>";
         var nx = media[k + 1];
@@ -604,7 +604,7 @@
       h += '<h2 class="block-title">' + esc(u.proof) + '</h2><div class="proofs">';
       proofs.forEach(function (p) {
         h += '<a class="proof" href="' + esc(p.file) + '" target="_blank" rel="noopener">';
-        if (p.image) h += '<img src="' + esc(p.image) + '" alt="' + esc(p.label) + '" loading="lazy">';
+        if (p.image) h += '<img src="' + esc(p.image) + '" alt="' + esc(p.label) + '" loading="lazy" decoding="async">';
         h += "<span>" + esc(p.label) + "<em>" + esc(u.openPdf) + " ↗</em></span></a>";
       });
       h += "</div>";
@@ -668,8 +668,10 @@
       return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
     });
     if (!pts.length) return;
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    svg.setAttribute("width", W); svg.setAttribute("height", H);
+    tl.querySelectorAll(".tl-path").forEach(function (sv) {
+      sv.setAttribute("viewBox", "0 0 " + W + " " + H);
+      sv.setAttribute("width", W); sv.setAttribute("height", H);
+    });
     var f = function (n) { return n.toFixed(1); };
     // leave each photo downward, swing across in the gap, and drop into the next photo, like a ribbon
     var seg = function (a, b) {
@@ -691,23 +693,20 @@
     tl.querySelector(".tl-track").setAttribute("d", d);
     var draw = tl.querySelector(".tl-draw");
     draw.setAttribute("d", d);
-    draw.style.strokeDasharray = total + " " + total;
-    TL = { el: tl, draw: draw, total: total, anchors: anchors, ys: pts.map(function (p) { return p[1]; }), steps: tl.querySelectorAll(".tl-step") };
+    TL = { el: tl, draw: draw, drawSvg: tl.querySelector(".tl-path-draw"), H: H, lastClip: -1, total: total, anchors: anchors, ys: pts.map(function (p) { return p[1]; }), steps: tl.querySelectorAll(".tl-step") };
     tlScroll();
   }
   function tlScroll() {
     if (!TL || !document.body.contains(TL.el)) return;
     var r = TL.el.getBoundingClientRect();
     var y = reduceMotion.matches ? Infinity : window.innerHeight * 0.62 - r.top; // how far down the timeline the reader is
-    var A = TL.anchors, len = TL.total;
-    if (y < A[A.length - 1][0]) {
-      len = 0;
-      for (var i = 1; i < A.length; i++) {
-        if (y <= A[i][0]) { var t = (y - A[i - 1][0]) / ((A[i][0] - A[i - 1][0]) || 1); len = A[i - 1][1] + Math.max(0, t) * (A[i][1] - A[i - 1][1]); break; }
-      }
+    // the line is drawn once; a clip uncovers it down to where the reader is
+    var hide = Math.round(Math.max(0, Math.min(TL.H, TL.H - y)));
+    if (hide !== TL.lastClip) { TL.drawSvg.style.clipPath = "inset(0 0 " + hide + "px 0)"; TL.lastClip = hide; }
+    for (var k = 0; k < TL.steps.length; k++) {
+      var on = TL.ys[k] <= y + 40;
+      if (TL.steps[k].classList.contains("on") !== on) TL.steps[k].classList.toggle("on", on);
     }
-    TL.draw.style.strokeDashoffset = String(TL.total - len);
-    for (var k = 0; k < TL.steps.length; k++) TL.steps[k].classList.toggle("on", TL.ys[k] <= y + 40);
   }
   var tlTick = false;
   function tlQueue(fn) { if (tlTick) return; tlTick = true; requestAnimationFrame(function () { tlTick = false; fn(); }); }
