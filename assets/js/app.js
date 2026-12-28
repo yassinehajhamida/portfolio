@@ -304,24 +304,34 @@
     var target = window.scrollY, from = target, t0 = 0, raf = 0;
     var maxY = function () { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); };
     var clamp = function (y) { return Math.max(0, Math.min(maxY(), y)); };
+    var cur = target;
     function frame(now) {
-      var t = Math.min(1, (now - t0) / DUR);
+      // the clock starts at the first frame of each glide: a frame's timestamp can be earlier than the
+      // wheel event that restarted the glide, and a negative time would step the page backwards
+      if (t0 === null) t0 = now;
+      var t = Math.max(0, Math.min(1, (now - t0) / DUR));
       target = clamp(target);
-      var y = from + (target - from) * ease(t);
-      window.scrollTo(0, y);
-      raf = t < 1 && Math.abs(target - y) > 0.5 ? requestAnimationFrame(frame) : 0;
+      cur = from + (target - from) * ease(t);
+      window.scrollTo(0, cur);
+      raf = t < 1 && Math.abs(target - cur) > 0.5 ? requestAnimationFrame(frame) : 0;
     }
     function to(y) {
-      target = clamp(y); from = window.scrollY; t0 = performance.now();
+      // continue from the exact position of the running glide (scrollY is rounded to whole pixels)
+      from = raf ? cur : window.scrollY;
+      target = clamp(y); t0 = null;
       if (!raf) raf = requestAnimationFrame(frame);
     }
     function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; target = window.scrollY; }
     window.addEventListener("wheel", function (e) {
       if (e.ctrlKey || e.defaultPrevented || document.body.style.overflow === "hidden") return; // zoom, loader, lightbox
+      // A touchpad swipe belongs to the page only if the page took its first event; after that the browser
+      // scrolls natively and the events cannot be cancelled. Never animate against the browser's own scrolling,
+      // or the two fight and the page jumps up and down.
+      if (!e.cancelable) { stop(); return; }
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways scrolling stays native
       var t = e.target;
       for (; t && t !== document.body; t = t.parentNode) { // let inner scroll areas scroll themselves
-        if (t.nodeType === 1 && t.scrollHeight > t.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(t).overflowY)) return;
+        if (t.nodeType === 1 && t.scrollHeight > t.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(t).overflowY)) { stop(); return; }
       }
       e.preventDefault();
       if (!raf) target = window.scrollY;
@@ -330,6 +340,10 @@
     // keyboard, scrollbar or other scrolling: start from where the page really is
     window.addEventListener("scroll", function () { if (!raf) target = window.scrollY; }, { passive: true });
     window.addEventListener("pointerdown", function (e) { if (e.clientX >= document.documentElement.clientWidth) stop(); });
+    // keyboard scrolling is native: stop the glide so they do not pull against each other
+    window.addEventListener("keydown", function (e) {
+      if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) stop();
+    });
     root.classList.add("lenis");
     return { to: to, stop: stop };
   })();
