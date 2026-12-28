@@ -134,7 +134,7 @@ h2.s-title{font-family:var(--display);font-weight:500;letter-spacing:-.05em;line
 .hero{min-height:100vh;display:flex;align-items:center;padding-top:120px;padding-bottom:60px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);column-gap:64px;
   grid-template-areas:"badge photo" "name photo" "role photo" "lead photo" "cta photo" "stats photo" "fill photo";
-  grid-template-rows:auto auto auto auto auto auto 1fr;opacity:calc(1 - var(--p,0) * .7);translate:0 calc(var(--p,0) * 90px)}
+  grid-template-rows:auto auto auto auto auto auto 1fr;opacity:calc(1 - var(--p,0) * .7);translate:0 calc(var(--p,0) * 90px);will-change:translate,opacity}
 .hero-load{display:contents}
 .badge-live{grid-area:badge;justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink-dim);font-weight:500;margin-bottom:30px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2.2s infinite}

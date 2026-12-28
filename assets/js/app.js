@@ -255,29 +255,32 @@
   var stackCards = null, stackGap = 0, stackTop = 0, pxEls = [];
   function fxScroll() {
     if (reduceMotion.matches) return;
-    var vh = window.innerHeight;
-    if (heroEl) {
-      var p = Math.min(1, Math.max(0, window.scrollY / (heroEl.offsetHeight || 1)));
-      heroEl.style.setProperty("--p", p.toFixed(3));
-    }
-    // each card shrinks to 50 % and darkens as the next one slides over it
+    var vh = window.innerHeight, sy = window.scrollY, i;
+    // 1. read
+    var heroH = heroEl ? heroEl.offsetHeight || 1 : 0;
+    var stackQ = [];
     if (stackCards) {
-      for (var i = 0; i < stackCards.length; i++) {
-        var c = stackCards[i], nx = stackCards[i + 1], q = 0;
+      for (i = 0; i < stackCards.length; i++) {
+        var nx = stackCards[i + 1], q = 0;
         if (nx) {
-          var travel = c.offsetHeight + stackGap;
+          var travel = stackCards[i].offsetHeight + stackGap;
           q = Math.min(1, Math.max(0, (stackTop + travel - nx.getBoundingClientRect().top) / travel));
         }
-        c.style.setProperty("--s", (1 - q * 0.5).toFixed(4));
-        c.style.setProperty("--fade", q.toFixed(3));
+        stackQ.push(q);
       }
     }
-    for (var k = 0; k < pxEls.length; k++) {
-      var r = pxEls[k].parentNode.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) continue;
-      var rel = (r.top + r.height / 2 - vh / 2) / vh;
-      pxEls[k].style.setProperty("--pr", Math.max(-1, Math.min(1, -rel)).toFixed(4));
+    var pxVals = [];
+    for (i = 0; i < pxEls.length; i++) {
+      var r = pxEls[i].parentNode.getBoundingClientRect();
+      pxVals.push(r.bottom < -100 || r.top > vh + 100 ? null : Math.max(-1, Math.min(1, -(r.top + r.height / 2 - vh / 2) / vh)));
     }
+    // 2. write
+    if (heroEl) heroEl.style.setProperty("--p", Math.min(1, sy / heroH).toFixed(3));
+    for (i = 0; i < stackQ.length; i++) {
+      stackCards[i].style.setProperty("--s", (1 - stackQ[i] * 0.5).toFixed(4));
+      stackCards[i].style.setProperty("--fade", stackQ[i].toFixed(3));
+    }
+    for (i = 0; i < pxVals.length; i++) if (pxVals[i] !== null) pxEls[i].style.setProperty("--pr", pxVals[i].toFixed(4));
   }
   // the marquee speeds up while the page scrolls, then eases back
   var mqRate = 1, mqY = window.scrollY, mqT = performance.now(), mqRaf = 0;
@@ -286,7 +289,7 @@
     var v = Math.abs(y - mqY) / Math.max(1, now - mqT);
     mqY = y; mqT = now;
     mqRate += (1 + Math.min(v * 2.5, 5) - mqRate) * 0.1;
-    if (mqAnim) mqAnim.playbackRate = mqRate;
+    if (mqAnim && Math.abs(mqAnim.playbackRate - mqRate) > 0.03) mqAnim.playbackRate = mqRate;
     if (v > 0 || Math.abs(mqRate - 1) > 0.02) mqRaf = requestAnimationFrame(mqLoop);
     else { mqRaf = 0; mqRate = 1; if (mqAnim) mqAnim.playbackRate = 1; }
   }
@@ -296,51 +299,56 @@
     if (!mqRaf && mqAnim && !reduceMotion.matches) { mqY = window.scrollY; mqT = performance.now(); mqRaf = requestAnimationFrame(mqLoop); }
   }, { passive: true });
 
-  /* ---------- smooth scroll (as the reference: Lenis-style, 1.6 s, exponential ease-out) ---------- */
+  /* ---------- smooth scroll for mouse wheels ----------
+     The page follows a target that each wheel notch moves, closing a share of the gap every frame
+     (Lenis' default "lerp" mode): it reacts on the very next frame and settles in about half a second.
+     Touchpads already glide with their own momentum, so their swipes stay native: smoothing them again
+     only makes the page trail behind the fingers. */
   var smooth = (function () {
     if (reduceMotion.matches || window.parent !== window || !window.matchMedia("(pointer: fine)").matches) return null;
-    var DUR = 1600;
-    var ease = function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); };
-    var target = window.scrollY, from = target, t0 = 0, raf = 0;
+    var LERP = 0.14;               // share of the remaining distance covered per 60 fps frame
+    var target = window.scrollY, cur = target, raf = 0, last = 0;
+    var gestureEnd = 0, gestureSmooth = false;
     var maxY = function () { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); };
     var clamp = function (y) { return Math.max(0, Math.min(maxY(), y)); };
-    var cur = target;
     function frame(now) {
-      // the clock starts at the first frame of each glide: a frame's timestamp can be earlier than the
-      // wheel event that restarted the glide, and a negative time would step the page backwards
-      if (t0 === null) t0 = now;
-      var t = Math.max(0, Math.min(1, (now - t0) / DUR));
+      var dt = last ? Math.min(64, now - last) : 16.7;
+      last = now;
       target = clamp(target);
-      cur = from + (target - from) * ease(t);
+      cur += (target - cur) * (1 - Math.pow(1 - LERP, dt / 16.7)); // same speed at 60, 120 or 144 Hz
+      if (Math.abs(target - cur) < 0.5) cur = target;
       window.scrollTo(0, cur);
-      raf = t < 1 && Math.abs(target - cur) > 0.5 ? requestAnimationFrame(frame) : 0;
+      fxScroll();
+      raf = cur !== target ? requestAnimationFrame(frame) : 0;
+      if (!raf) last = 0;
     }
     function to(y) {
-      // continue from the exact position of the running glide (scrollY is rounded to whole pixels)
-      from = raf ? cur : window.scrollY;
-      target = clamp(y); t0 = null;
+      if (!raf) { cur = window.scrollY; last = 0; }
+      target = clamp(y);
       if (!raf) raf = requestAnimationFrame(frame);
     }
-    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; target = window.scrollY; }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; target = cur = window.scrollY; }
+    // a mouse notch is one big whole step (100, 120, 125... px); a touchpad sends a stream of small or fractional ones
+    function looksLikeTouchpad(e) {
+      if (e.deltaMode !== 0) return false;
+      return e.deltaX !== 0 || Math.abs(e.deltaY) < 50 || e.deltaY % 1 !== 0;
+    }
     window.addEventListener("wheel", function (e) {
       if (e.ctrlKey || e.defaultPrevented || document.body.style.overflow === "hidden") return; // zoom, loader, lightbox
-      // A touchpad swipe belongs to the page only if the page took its first event; after that the browser
-      // scrolls natively and the events cannot be cancelled. Never animate against the browser's own scrolling,
-      // or the two fight and the page jumps up and down.
-      if (!e.cancelable) { stop(); return; }
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways scrolling stays native
-      var t = e.target;
-      for (; t && t !== document.body; t = t.parentNode) { // let inner scroll areas scroll themselves
+      var now = performance.now();
+      // decide once per gesture (a pause of 250 ms starts a new one), so one swipe never mixes both modes
+      if (now > gestureEnd) gestureSmooth = !looksLikeTouchpad(e);
+      gestureEnd = now + 250;
+      // native gesture, or one the browser already scrolls itself (its events can no longer be cancelled)
+      if (!gestureSmooth || !e.cancelable) { if (raf) stop(); return; }
+      for (var t = e.target; t && t !== document.body; t = t.parentNode) { // let inner scroll areas scroll themselves
         if (t.nodeType === 1 && t.scrollHeight > t.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(t).overflowY)) { stop(); return; }
       }
       e.preventDefault();
-      if (!raf) target = window.scrollY;
-      to(target + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1));
+      to((raf ? target : window.scrollY) + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1));
     }, { passive: false });
-    // keyboard, scrollbar or other scrolling: start from where the page really is
-    window.addEventListener("scroll", function () { if (!raf) target = window.scrollY; }, { passive: true });
+    // keyboard, scrollbar or touchpad scrolling: the glide must not pull against it
     window.addEventListener("pointerdown", function (e) { if (e.clientX >= document.documentElement.clientWidth) stop(); });
-    // keyboard scrolling is native: stop the glide so they do not pull against each other
     window.addEventListener("keydown", function (e) {
       if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) stop();
     });
