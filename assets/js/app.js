@@ -116,6 +116,7 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.getElementById("brandName").textContent = P.person.name;
+    if (P.person.photo) document.getElementById("brandPhoto").src = P.person.photo;
     var nav = document.getElementById("navlinks");
     nav.innerHTML =
       '<a href="#/work">' + esc(u.nav.work) + "</a>" +
@@ -470,11 +471,7 @@
     h += '<a class="btn btn-ghost" href="#/contact">' + esc(u.heroContact) + icon("arrow", 16) + "</a></div>";
     h += '<div class="hero-stats">' + H.stats.map(function (s) { return '<div class="hstat"><div class="n"><span class="grad-text">' + esc(s.n) + '</span></div><div class="l">' + esc(s.l) + "</div></div>"; }).join("") + "</div>";
     h += "</div>";
-    h += '<div class="portrait-wrap"><div class="portrait"><div class="ring"></div><img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '"></div>';
-    H.floatCards.forEach(function (c, i) {
-      h += '<div class="float-card fc' + (i + 1) + '"><span class="fi">' + icon(i ? "tool" : "chip", 18) + '</span><div><div class="ft">' + esc(c.t) + '</div><div class="fs">' + esc(c.s) + "</div></div></div>";
-    });
-    h += "</div></div></section>";
+    h += "</div></section>";
     // marquee
     var mq = H.marquee.map(function (m) { return '<span class="marquee-item"><b>' + esc(m) + '</b></span><span class="marquee-item">·</span>'; }).join("");
     h += '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + mq + mq + "</div></div>";

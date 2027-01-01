@@ -22,11 +22,11 @@
     now: "Highlight as the current step", big: "Big number", small: "Small text after the number", chips: "Chips",
     eyebrow: "Small title above", lead: "Intro text", pillars: "Columns", steps: "Steps", groups: "Groups", items: "Cards",
     nav: "Menu", heroCv: "Hero: CV button", heroContact: "Hero: contact button", foldersEyebrow: "Folders: small title",
-    foldersTitle: "Folders: title", foldersLead: "Folders: intro text", cv: "CV file (PDF)", photo: "Portrait photo",
+    foldersTitle: "Folders: title", foldersLead: "Folders: intro text", cv: "CV file (PDF)", photo: "Your photo (round icon in the top bar)",
     linkedin: "LinkedIn URL", github: "GitHub URL", intro: "Intro (hero text)", status: "Status line", img: "Round photo", word: "Word curved under the photo", link: "Opens when clicked (e.g. #/studies/bac)"
   };
   var HOME_SECTIONS = [
-    ["stats", "Hero numbers"], ["floatCards", "Floating cards"], ["marquee", "Scrolling words"], ["about", "About"],
+    ["stats", "Hero numbers"], ["marquee", "Scrolling words"], ["about", "About"],
     ["journey", "Journey"], ["skills", "Skills"], ["numbers", "In numbers"], ["contact", "Contact"]
   ];
 

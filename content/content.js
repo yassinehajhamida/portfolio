@@ -15,7 +15,7 @@ window.PORTFOLIO = {
     status: "Looking for a 2-month summer internship, 2027",
     intro: "I build things that mix hardware and software: a CO2 monitor with its own calibration and uncertainty tool, an OBD-II driving app, and the neon signs and website of my small business, Dhawily.",
     location: "La Goulette, Tunis, Tunisia",
-    photo: "media/profile/create-a-natural-authentic-prof-723642-fx3.jpg",
+    photo: "media/profile/yassine-haj-hamida.jpg",
     email: "hajhmidayassine@gmail.com",
     linkedin: "https://www.linkedin.com/in/yassinehajhmida/",
     github: "https://github.com/yassinehajhamida",
