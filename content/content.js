@@ -19,7 +19,7 @@ window.PORTFOLIO = {
     email: "hajhmidayassine@gmail.com",
     linkedin: "https://www.linkedin.com/in/yassinehajhmida/",
     github: "https://github.com/yassinehajhamida",
-    cv: "cv/Yassine_Haj_Hamida_CV_EN.pdf",
+    cv: "cv/yassine-haj-hamida-cv-en.pdf",
     languages: "Arabic (native) · French (B1–B2) · English (B1–B2) · Spanish (A2)"
   },
 
